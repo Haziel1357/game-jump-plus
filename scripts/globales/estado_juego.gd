@@ -6,6 +6,8 @@ extends Node
 signal vidas_cambiadas(jugador: int, vidas: int)
 # Se emite cuando un jugador cambia su número de casillas recorridas.
 signal casillas_cambiadas(jugador: int, total: int)
+# Se emite cuando un jugador gana o pierde sucres (moneda del juego).
+signal sucres_cambiados(jugador: int, total: int)
 
 const VIDAS_INICIALES := 3
 # Casillas que debe recorrer un jugador para ganar la partida.
@@ -15,6 +17,9 @@ var personajes: Array = []
 
 # Casillas que lleva recorridas cada jugador. La llave es el número de jugador.
 var casillas_recorridas: Dictionary[int, int] = {1: 0, 2: 0}
+
+# Sucres que lleva cada jugador. La llave es el número de jugador.
+var sucres: Dictionary[int, int] = {1: 0, 2: 0}
 
 var jugador_1: Dictionary = {
 	"nombre": "Jugador 1",
@@ -48,6 +53,7 @@ func reiniciar_seleccion() -> void:
 	jugador_1 = {"nombre": "Jugador 1", "personaje": 0, "listo": false, "vidas": VIDAS_INICIALES}
 	jugador_2 = {"nombre": "Jugador 2", "personaje": 1, "listo": false, "vidas": VIDAS_INICIALES}
 	reiniciar_casillas()
+	reiniciar_sucres()
 
 
 # Vuelve a empezar la partida conservando nombres y personajes elegidos.
@@ -55,6 +61,7 @@ func reiniciar_partida() -> void:
 	jugador_1["vidas"] = VIDAS_INICIALES
 	jugador_2["vidas"] = VIDAS_INICIALES
 	reiniciar_casillas()
+	reiniciar_sucres()
 
 
 func ambos_listos() -> bool:
@@ -124,3 +131,21 @@ func reiniciar_casillas() -> void:
 	for jugador in casillas_recorridas:
 		casillas_recorridas[jugador] = 0
 		casillas_cambiadas.emit(jugador, 0)
+
+
+# Suma sucres al jugador indicado (por ejemplo: EstadoJuego.ganar_sucres(1, 1)).
+func ganar_sucres(jugador: int, cantidad: int = 1) -> void:
+	sucres[jugador] += cantidad
+	sucres_cambiados.emit(jugador, sucres[jugador])
+
+
+# Devuelve cuántos sucres lleva el jugador.
+func sucres_de(jugador: int) -> int:
+	return sucres[jugador]
+
+
+# Deja a todos los jugadores sin sucres.
+func reiniciar_sucres() -> void:
+	for jugador in sucres:
+		sucres[jugador] = 0
+		sucres_cambiados.emit(jugador, 0)

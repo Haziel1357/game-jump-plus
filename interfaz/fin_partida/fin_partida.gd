@@ -53,7 +53,7 @@ func _rellenar(panel: Panel, titulo: Label, resumen: Label, jugador: int, gano: 
 	var vidas: int = EstadoJuego.vidas_de(jugador)
 	var vidas_perdidas: int = EstadoJuego.VIDAS_INICIALES - vidas
 	# Cada acierto suma una casilla, así que las casillas son los aciertos.
-	resumen.text = "%s\nAciertos: %d de %d\nVidas: %s%s (%d de %d)" % [
+	resumen.text = "%s\nAciertos: %d de %d\nVidas: %s%s (%d de %d)\nSucres: %d" % [
 		EstadoJuego.nombre_de(jugador),
 		EstadoJuego.obtener_casillas(jugador),
 		EstadoJuego.CASILLAS_PARA_GANAR,
@@ -61,6 +61,7 @@ func _rellenar(panel: Panel, titulo: Label, resumen: Label, jugador: int, gano: 
 		"♡".repeat(vidas_perdidas),
 		vidas,
 		EstadoJuego.VIDAS_INICIALES,
+		EstadoJuego.sucres_de(jugador),
 	]
 
 

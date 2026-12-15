@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b8ko1wd3jcvhj" path="res://interfaz/hud/hud.gd" id="1_hud01"]
 [ext_resource type="Texture2D" path="res://recursos/ui/hud/hud_jugador_1.png" id="hud1"]
 [ext_resource type="Texture2D" path="res://recursos/ui/hud/hud_jugador_2.png" id="hud2"]
+[ext_resource type="Theme" path="res://recursos/ui/tema_juego.tres" id="tema"]
 
 [sub_resource type="StyleBoxFlat" id="disco"]
 bg_color = Color(1, 1, 1, 1)
@@ -100,6 +101,23 @@ text_overrun_behavior = 3
 clip_text = true
 mouse_filter = 2
 
+[node name="Sucres" type="Label" parent="VidaJugador1"]
+layout_mode = 0
+offset_left = 218.0
+offset_top = 112.0
+offset_right = 408.0
+offset_bottom = 144.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 21
+text = "Sucres: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+clip_text = true
+mouse_filter = 2
+
 
 [node name="VidaJugador2" type="Control" parent="."]
 anchors_preset = 1
@@ -189,5 +207,43 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
 clip_text = true
+mouse_filter = 2
+
+[node name="Sucres" type="Label" parent="VidaJugador2"]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 108.0
+offset_right = 206.0
+offset_bottom = 142.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 19
+text = "Sucres: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+clip_text = true
+mouse_filter = 2
+
+[node name="CartelSucre" type="Label" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 200.0
+offset_right = 320.0
+offset_bottom = 280.0
+grow_horizontal = 2
+theme = ExtResource("tema")
+theme_type_variation = &"EtiquetaBurbuja"
+theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 44
+text = "¡Jugador 1 gana 1 SUCRE!"
+horizontal_alignment = 1
+vertical_alignment = 1
 mouse_filter = 2
 

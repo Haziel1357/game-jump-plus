@@ -7,6 +7,15 @@ extends Node
 
 # Casillas que avanza un jugador cuando su respuesta es correcta.
 @export var casillas_por_acierto: int = 1
+# Sucres entregados al acertar desde cada casilla: {casilla_visible: cantidad}.
+# La llave es la casilla tal como la cuenta el jugador (1 = casilla de salida),
+# no el contador interno de EstadoJuego, que empieza en 0.
+# Solo está la casilla 3 mientras se prueba; se amplía añadiendo entradas aquí
+# o desde el Inspector, sin volver a tocar la lógica.
+@export var sucres_por_casilla: Dictionary = {3: 1}
+# Espera antes de mostrar el cartel de sucre: el banner "CORRECTO" dura 1,5 s
+# y el cartel debe aparecer después, no encima.
+@export var retardo_cartel_sucre: float = 1.5
 # Pausa breve al terminar la animación del personaje, antes de seguir con el turno.
 @export var pausa_tras_animacion: float = 0.4
 
@@ -22,9 +31,12 @@ extends Node
 @onready var dado: Dado = $"../Dado"
 # Sin tipo a propósito: preguntas.gd no tiene class_name.
 @onready var preguntas = $"../Preguntas"
-@onready var fin_partida: FinPartida = $"../FinPartida"
+# La pantalla final es opcional: el nivel de pruebas no la tiene.
+@onready var fin_partida: FinPartida = get_node_or_null("../FinPartida") as FinPartida
 # El agua es opcional: si el nivel no tiene un nodo "Agua", el juego funciona igual.
 @onready var agua: Agua = get_node_or_null("../Agua") as Agua
+# El HUD muestra el cartel de sucre ganado; también es opcional.
+@onready var hud = get_node_or_null("../Hud")
 
 var _partida_terminada: bool = false
 # Los nodos de los personajes, por número de jugador (se llena en _ready).
@@ -118,6 +130,15 @@ func _preguntar(jugador: int) -> void:
 	Sonidos.sfx("correcto" if es_correcto else "incorrecto")
 
 	if es_correcto:
+		# El premio se mira en la casilla donde estaba el jugador al responder,
+		# antes de avanzar. EstadoJuego cuenta desde 0 y la primera casilla es la 1,
+		# así que sumamos 1 para usar los números que ve el jugador.
+		var casilla_visible: int = EstadoJuego.obtener_casillas(jugador) + 1
+		if sucres_por_casilla.has(casilla_visible):
+			var cantidad: int = int(sucres_por_casilla[casilla_visible])
+			EstadoJuego.ganar_sucres(jugador, cantidad)
+			if hud != null:
+				hud.mostrar_cartel_sucre(jugador, cantidad, retardo_cartel_sucre)
 		EstadoJuego.avanzar(jugador, casillas_por_acierto)
 		# El personaje celebra y salta a la siguiente casilla. 'await' espera a que
 		# terminen sus animaciones antes de seguir con el turno.
@@ -149,7 +170,8 @@ func _terminar_partida(ganador: int, jugador_ahogado: int = 0) -> void:
 		# Esperamos a que el agua termine de subir antes de mostrar la pantalla final.
 		await agua.inundar_hasta(nodo.global_position.y)
 
-	fin_partida.mostrar(ganador)
+	if fin_partida != null:
+		fin_partida.mostrar(ganador)
 
 
 # Activa la cámara hija del personaje indicado ("Camera3D" dentro del nodo).
