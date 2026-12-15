@@ -76,6 +76,15 @@ func restar_vida(jugador: int) -> void:
 	vidas_cambiadas.emit(jugador, datos["vidas"])
 
 
+# Suma vidas al jugador indicado, sin pasar del máximo permitido.
+func sumar_vida(jugador: int, cantidad: int = 1) -> void:
+	var datos: Dictionary = _datos_jugador(jugador)
+	if datos.is_empty():
+		return
+	datos["vidas"] = mini(VIDAS_INICIALES, int(datos["vidas"]) + cantidad)
+	vidas_cambiadas.emit(jugador, datos["vidas"])
+
+
 func vidas_de(jugador: int) -> int:
 	return int(_datos_jugador(jugador).get("vidas", 0))
 
@@ -137,6 +146,15 @@ func reiniciar_casillas() -> void:
 func ganar_sucres(jugador: int, cantidad: int = 1) -> void:
 	sucres[jugador] += cantidad
 	sucres_cambiados.emit(jugador, sucres[jugador])
+
+
+# Quita sucres al jugador indicado. Devuelve false si no tiene suficientes.
+func gastar_sucres(jugador: int, cantidad: int = 1) -> bool:
+	if sucres[jugador] < cantidad:
+		return false
+	sucres[jugador] -= cantidad
+	sucres_cambiados.emit(jugador, sucres[jugador])
+	return true
 
 
 # Devuelve cuántos sucres lleva el jugador.

@@ -2,8 +2,15 @@ extends CanvasLayer
 
 # Dos placas, una por jugador (la 1 a la izquierda y la 2 a la derecha). Cada una
 # muestra el retrato del personaje elegido, el número de vidas, el nombre y las casillas.
+
+signal cambio_sucre_respondido(acepta: bool)
+
 @onready var _paneles: Dictionary = {1: $VidaJugador1, 2: $VidaJugador2}
 @onready var _cartel_sucre: Label = $CartelSucre
+@onready var _panel_cambio_sucre: PanelContainer = $CambioSucre
+@onready var _pregunta_cambio: Label = $CambioSucre/Contenido/Pregunta
+@onready var _boton_cambiar: Button = $CambioSucre/Contenido/Botones/BotonCambiar
+@onready var _boton_no: Button = $CambioSucre/Contenido/Botones/BotonNo
 
 var _cartel_sucre_id: int = 0
 
@@ -12,6 +19,8 @@ func _ready() -> void:
 	EstadoJuego.vidas_cambiadas.connect(_on_vidas_cambiadas)
 	EstadoJuego.casillas_cambiadas.connect(_on_casillas_cambiadas)
 	EstadoJuego.sucres_cambiados.connect(_on_sucres_cambiados)
+	_boton_cambiar.pressed.connect(_responder_cambio.bind(true))
+	_boton_no.pressed.connect(_responder_cambio.bind(false))
 	for jugador in _paneles:
 		_poner_icono(jugador)
 		_refrescar_jugador(jugador)
@@ -52,6 +61,23 @@ func mostrar_cartel_sucre(jugador: int, cantidad: int, retardo: float = 0.0) -> 
 	await get_tree().create_timer(1.6).timeout
 	if id_actual == _cartel_sucre_id:
 		_cartel_sucre.visible = false
+
+
+## Ofrece cambiar sucres por un corazón antes de la pregunta.
+func preguntar_cambio_sucre(costo: int) -> void:
+	if costo == 1:
+		_pregunta_cambio.text = "Tienes un sucre. ¿Quieres cambiarlo por un corazón?"
+	else:
+		_pregunta_cambio.text = "¿Cambias %d sucres por un corazón?" % costo
+	_boton_cambiar.text = "Sí, cambiar"
+	_panel_cambio_sucre.visible = true
+	_boton_cambiar.grab_focus.call_deferred()
+
+
+## Cierra el diálogo y devuelve la decisión a quien espera (CicloRonda).
+func _responder_cambio(acepta: bool) -> void:
+	_panel_cambio_sucre.visible = false
+	cambio_sucre_respondido.emit(acepta)
 
 
 # El retrato es el icono de vidas del personaje que eligió el jugador (personajes.json).

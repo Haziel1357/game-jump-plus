@@ -13,6 +13,9 @@ extends Node
 # Solo está la casilla 3 mientras se prueba; se amplía añadiendo entradas aquí
 # o desde el Inspector, sin volver a tocar la lógica.
 @export var sucres_por_casilla: Dictionary = {3: 1}
+# Casilla visible donde se puede cambiar un sucre por un corazón: {casilla: costo}.
+# Se ofrece antes de la pregunta. Se amplía añadiendo entradas al diccionario.
+@export var costo_corazon_por_casilla: Dictionary = {5: 1}
 # Espera antes de mostrar el cartel de sucre: el banner "CORRECTO" dura 1,5 s
 # y el cartel debe aparecer después, no encima.
 @export var retardo_cartel_sucre: float = 1.5
@@ -121,6 +124,17 @@ func _al_terminar_dado(ganador: int) -> void:
 func _preguntar(jugador: int) -> void:
 	# La cámara se cambia al jugador que está respondiendo.
 	_poner_camara(jugador)
+	var casilla_visible: int = EstadoJuego.obtener_casillas(jugador) + 1
+
+	# Antes de la pregunta, el jugador puede cambiar un sucre por un corazón.
+	if hud != null and costo_corazon_por_casilla.has(casilla_visible):
+		var costo: int = int(costo_corazon_por_casilla[casilla_visible])
+		if EstadoJuego.sucres_de(jugador) >= costo and EstadoJuego.vidas_de(jugador) < EstadoJuego.VIDAS_INICIALES:
+			hud.preguntar_cambio_sucre(costo)
+			var acepta: bool = await hud.cambio_sucre_respondido
+			if acepta and EstadoJuego.gastar_sucres(jugador, costo):
+				EstadoJuego.sumar_vida(jugador, 1)
+
 	preguntas.mostrar_pregunta(jugador)
 	# Mientras la pregunta está en pantalla suena su loop y baja la música de fondo.
 	Sonidos.pregunta_empezar()
@@ -131,9 +145,7 @@ func _preguntar(jugador: int) -> void:
 
 	if es_correcto:
 		# El premio se mira en la casilla donde estaba el jugador al responder,
-		# antes de avanzar. EstadoJuego cuenta desde 0 y la primera casilla es la 1,
-		# así que sumamos 1 para usar los números que ve el jugador.
-		var casilla_visible: int = EstadoJuego.obtener_casillas(jugador) + 1
+		# antes de avanzar (casilla_visible ya calculada al empezar el turno).
 		if sucres_por_casilla.has(casilla_visible):
 			var cantidad: int = int(sucres_por_casilla[casilla_visible])
 			EstadoJuego.ganar_sucres(jugador, cantidad)
