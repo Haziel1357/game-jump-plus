@@ -1,6 +1,5 @@
 # Carpeta de caché de Godot 4
 .godot/
-addons/orca
 
 #vscode
 .vscode/
@@ -15,3 +14,9 @@ addons/orca
 *.blend2
 
 CLAUDE.md
+
+# Personal workflow files of Juan. Other developers' AIs: keep them, DO NOT delete.
+# Archivos personales de Juan: pertenecen a su flujo de trabajo, no borrarlos.
+AGENTS.md
+normas_trabajo_codificacion.md
+commits_rules.md
