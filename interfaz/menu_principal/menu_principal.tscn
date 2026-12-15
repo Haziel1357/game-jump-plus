@@ -1,55 +1,9 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" uid="uid://d18husgp8ty4a" path="res://interfaz/menu_principal/menu_principal.gd" id="1_menu01"]
-[ext_resource type="Texture2D" path="res://interfaz/menu_principal/fondo_menu.png" id="2_fondo"]
-[ext_resource type="Texture2D" uid="uid://cba2gwyijxiky" path="res://recursos/ui/botones/boton1_normal.png" id="3_b1n"]
-[ext_resource type="Texture2D" uid="uid://bn0aywlqdmaiv" path="res://recursos/ui/botones/boton1_clic.png" id="4_b1c"]
-[ext_resource type="Texture2D" uid="uid://g8xohq4vhb0v" path="res://recursos/ui/botones/boton2_normal.png" id="5_b2n"]
-[ext_resource type="Texture2D" uid="uid://p2l46l8w88kg" path="res://recursos/ui/botones/boton2_clic.png" id="6_b2c"]
-[ext_resource type="Texture2D" uid="uid://dqofjcxjn5xrg" path="res://recursos/ui/botones/boton3_normal.png" id="7_b3n"]
-[ext_resource type="Texture2D" uid="uid://bf4bimx5vuhxv" path="res://recursos/ui/botones/boton3_clic.png" id="8_b3c"]
-
-[sub_resource type="StyleBoxTexture" id="SB_b1_normal"]
-texture = ExtResource("3_b1n")
-content_margin_left = 40.0
-content_margin_top = 30.0
-content_margin_right = 40.0
-content_margin_bottom = 30.0
-
-[sub_resource type="StyleBoxTexture" id="SB_b1_clic"]
-texture = ExtResource("4_b1c")
-content_margin_left = 40.0
-content_margin_top = 30.0
-content_margin_right = 40.0
-content_margin_bottom = 30.0
-
-[sub_resource type="StyleBoxTexture" id="SB_b2_normal"]
-texture = ExtResource("5_b2n")
-content_margin_left = 40.0
-content_margin_top = 30.0
-content_margin_right = 40.0
-content_margin_bottom = 30.0
-
-[sub_resource type="StyleBoxTexture" id="SB_b2_clic"]
-texture = ExtResource("6_b2c")
-content_margin_left = 40.0
-content_margin_top = 30.0
-content_margin_right = 40.0
-content_margin_bottom = 30.0
-
-[sub_resource type="StyleBoxTexture" id="SB_b3_normal"]
-texture = ExtResource("7_b3n")
-content_margin_left = 40.0
-content_margin_top = 30.0
-content_margin_right = 40.0
-content_margin_bottom = 30.0
-
-[sub_resource type="StyleBoxTexture" id="SB_b3_clic"]
-texture = ExtResource("8_b3c")
-content_margin_left = 40.0
-content_margin_top = 30.0
-content_margin_right = 40.0
-content_margin_bottom = 30.0
+[ext_resource type="Texture2D" path="res://recursos/ui/fondos/portada.png" id="2_fondo"]
+[ext_resource type="Texture2D" path="res://interfaz/menu_principal/titulo_juego.png" id="3_titulo"]
+[ext_resource type="Theme" path="res://recursos/ui/tema_juego.tres" id="99_tema"]
 
 [node name="MenuPrincipal" type="Control"]
 layout_mode = 3
@@ -71,11 +25,26 @@ texture = ExtResource("2_fondo")
 expand_mode = 1
 stretch_mode = 6
 
+[node name="Titulo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 30.0
+offset_right = 380.0
+offset_bottom = 448.0
+grow_horizontal = 2
+texture = ExtResource("3_titulo")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Centro" type="CenterContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 300.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -84,52 +53,28 @@ layout_mode = 2
 theme_override_constants/separation = 24
 
 [node name="BotonNuevoJuego" type="Button" parent="Centro/Botones"]
-custom_minimum_size = Vector2(380, 170)
+theme = ExtResource("99_tema")
+theme_type_variation = &"Boton3"
+custom_minimum_size = Vector2(420, 110)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Nuevo Juego"
-theme_override_colors/font_color = Color(0.18, 0.08, 0.04, 1)
-theme_override_colors/font_disabled_color = Color(0.45, 0.4, 0.38, 1)
-theme_override_colors/font_focus_color = Color(0.18, 0.08, 0.04, 1)
-theme_override_colors/font_hover_color = Color(0.18, 0.08, 0.04, 1)
-theme_override_colors/font_pressed_color = Color(0.13, 0.05, 0.02, 1)
-theme_override_font_sizes/font_size = 34
-theme_override_styles/disabled = SubResource("SB_b1_normal")
-theme_override_styles/focus = SubResource("SB_b1_clic")
-theme_override_styles/hover = SubResource("SB_b1_clic")
-theme_override_styles/normal = SubResource("SB_b1_normal")
-theme_override_styles/pressed = SubResource("SB_b1_clic")
+theme_override_font_sizes/font_size = 36
 
 [node name="BotonCreditos" type="Button" parent="Centro/Botones"]
-custom_minimum_size = Vector2(380, 170)
+theme = ExtResource("99_tema")
+theme_type_variation = &"Boton1"
+custom_minimum_size = Vector2(420, 90)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Créditos"
-theme_override_colors/font_color = Color(0.18, 0.08, 0.04, 1)
-theme_override_colors/font_disabled_color = Color(0.45, 0.4, 0.38, 1)
-theme_override_colors/font_focus_color = Color(0.18, 0.08, 0.04, 1)
-theme_override_colors/font_hover_color = Color(0.18, 0.08, 0.04, 1)
-theme_override_colors/font_pressed_color = Color(0.13, 0.05, 0.02, 1)
-theme_override_font_sizes/font_size = 34
-theme_override_styles/disabled = SubResource("SB_b2_normal")
-theme_override_styles/focus = SubResource("SB_b2_clic")
-theme_override_styles/hover = SubResource("SB_b2_clic")
-theme_override_styles/normal = SubResource("SB_b2_normal")
-theme_override_styles/pressed = SubResource("SB_b2_clic")
+theme_override_font_sizes/font_size = 36
 
 [node name="BotonSalir" type="Button" parent="Centro/Botones"]
-custom_minimum_size = Vector2(380, 170)
+theme = ExtResource("99_tema")
+theme_type_variation = &"Boton2"
+custom_minimum_size = Vector2(420, 90)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Salir"
-theme_override_colors/font_color = Color(0.18, 0.08, 0.04, 1)
-theme_override_colors/font_disabled_color = Color(0.45, 0.4, 0.38, 1)
-theme_override_colors/font_focus_color = Color(0.18, 0.08, 0.04, 1)
-theme_override_colors/font_hover_color = Color(0.18, 0.08, 0.04, 1)
-theme_override_colors/font_pressed_color = Color(0.13, 0.05, 0.02, 1)
-theme_override_font_sizes/font_size = 34
-theme_override_styles/disabled = SubResource("SB_b3_normal")
-theme_override_styles/focus = SubResource("SB_b3_clic")
-theme_override_styles/hover = SubResource("SB_b3_clic")
-theme_override_styles/normal = SubResource("SB_b3_normal")
-theme_override_styles/pressed = SubResource("SB_b3_clic")
+theme_override_font_sizes/font_size = 36
