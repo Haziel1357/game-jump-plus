@@ -1,8 +1,8 @@
 extends CharacterBody3D
 
 @export var camino_node: Node3D
-@export var duracion_salto: float = 0.6
-@export var altura_salto: float = 1.2
+@export var duracion_salto: float = 0.5
+@export var altura_salto: float = 1.0
 @export var desfase_altura: float = 0.5
 @export var habilita_tecla_prueba: bool = true
 @export var tecla_salto: StringName = &"ui_accept"
@@ -11,32 +11,26 @@ extends CharacterBody3D
 @export var anim_idle: StringName = &"Idle_Respiracion"
 @export var anim_salto_360: StringName = &"Salto_360"
 @export var anim_salto: StringName = &"Salto"
-@export var anim_victoria: StringName = &"salto_Doble_giro" # O "Salto_720" para Jugador 2
+@export var anim_victoria: StringName = &"salto_Doble_giro"
 @export var anim_negacion: StringName = &"Negacion"
 
-# Malla 3D visual (Robot / ROBOT!_3) para rotar sin desplazar la raíz
+# Malla 3D visual (Robot / ROBOT!_3) para rotar sin afectar la cámara hija
 @export var nodo_visual: Node3D
 
-# Cámara dinámica de Haziel (la cámara se acerca al jugador mientras actúa).
-# Está APAGADA: el juego usa las cámaras por personaje de Juan (las cambia CicloRonda).
+# Cámara dinámica de Haziel (APAGADA: el juego usa las cámaras por personaje de Juan)
 @export var camara_dinamica: bool = false
-
-# Configuración de Cámara Dinámica
 @export var camera_node: Camera3D
 @export var velocidad_camara: float = 4.0
-@export var distancia_cerca: Vector3 = Vector3(0, 1.8, 2.5) # Enfoque de cerca para el personaje
+@export var distancia_cerca: Vector3 = Vector3(0, 1.8, 2.5)
 
-# Control de estado de cámara
 var camara_activa: bool = false
 
 var _puntos_path: PackedVector3Array = []
 var _indice_siguiente: int = 0
 var _saltando: bool = false
 var _anim_player: AnimationPlayer = null
-# Posición con la que el nivel colocó el modelo (cada robot tiene su propio desfase).
 var _posicion_visual_base: Vector3 = Vector3.ZERO
 
-# Posición y rotación original de la cámara panorámica del inicio
 static var _pos_camara_inicial: Vector3
 static var _rot_camara_inicial: Vector3
 static var _camara_inicial_guardada: bool = false
@@ -44,6 +38,9 @@ static var _camara_inicial_guardada: bool = false
 
 func _ready() -> void:
 	_anim_player = _buscar_animation_player(self)
+	if nodo_visual != null:
+		_posicion_visual_base = nodo_visual.position
+		_buscar_nombres_animaciones(nodo_visual)
 	
 	if camino_node != null:
 		_puntos_path.clear()
@@ -61,21 +58,21 @@ func _ready() -> void:
 		if _puntos_path.size() > 0:
 			global_position = _puntos_path[0] + Vector3(0, desfase_altura, 0)
 			_indice_siguiente = 1
+			_mirar_hacia_siguiente_punto()
 
 	if camara_dinamica and camera_node == null:
 		camera_node = get_viewport().get_camera_3d()
 
-	# Guardar la transformación panorámica inicial de la cámara principal
 	if camara_dinamica and camera_node != null and not _camara_inicial_guardada:
 		_pos_camara_inicial = camera_node.global_position
 		_rot_camara_inicial = camera_node.global_rotation
 		_camara_inicial_guardada = true
 
-	_reproducir_animacion(anim_idle)
+	_reproducir_animacion(anim_idle, 0.0)
+	call_deferred("_mirar_hacia_siguiente_punto")
 
 
 func _process(delta: float) -> void:
-	# Si este jugador tiene el foco de la cámara durante su movimiento, la cámara se acerca a él
 	if camara_dinamica and camara_activa and camera_node != null:
 		var pos_deseada := global_position + (global_transform.basis * distancia_cerca)
 		camera_node.global_position = camera_node.global_position.lerp(pos_deseada, delta * velocidad_camara)
@@ -89,14 +86,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		avanzar_siguiente_punto()
 
 
-# Llamar desde la UI al responder CORRECTAMENTE
 func responder_correcto() -> void:
 	camara_activa = camara_dinamica
 	await avanzar_siguiente_punto()
 	camara_activa = false
 
 
-# Llamar desde la UI al responder INCORRECTAMENTE
 func responder_incorrecto() -> void:
 	if _saltando:
 		return
@@ -106,16 +101,15 @@ func responder_incorrecto() -> void:
 	_resetear_posicion_visual()
 
 	if _anim_player != null and _anim_player.has_animation(anim_negacion):
-		_reproducir_animacion(anim_negacion)
+		_reproducir_animacion(anim_negacion, 0.12)
 		await _anim_player.animation_finished
 	else:
-		push_warning("No se encontró la animación: %s" % anim_negacion)
 		await get_tree().create_timer(1.0).timeout
 		
 	_resetear_posicion_visual()
 	_saltando = false
 	camara_activa = false
-	_reproducir_animacion(anim_idle)
+	_reproducir_animacion(anim_idle, 0.15)
 
 
 func avanzar_siguiente_punto() -> void:
@@ -133,25 +127,30 @@ func _realizar_secuencia_salto(destino: Vector3, es_victoria: bool) -> void:
 	_saltando = true
 	var origen := global_position
 
-	# 1. Orientar la malla hacia el destino
+	# 1. Orientar hacia el destino
 	_resetear_posicion_visual()
-	var dir := (destino - origen)
-	dir.y = 0.0
-	if dir.length_squared() > 0.001:
-		var objetivo_rotacion := global_position + dir
-		if nodo_visual != null:
-			nodo_visual.look_at(objetivo_rotacion, Vector3.UP)
+	_orientar_visual_hacia(destino)
 
-	# 2. Celebración acierto (Salto 360) enfocado de cerca
+	# 2. Celebración acierto (Salto_360 en el sitio)
 	if _anim_player != null and _anim_player.has_animation(anim_salto_360):
-		_reproducir_animacion(anim_salto_360)
-		await _anim_player.animation_finished
+		var duracion_360 := _anim_player.get_animation(anim_salto_360).length
+		_reproducir_animacion(anim_salto_360, 0.08, 1.2)
+		var espera_360 := maxf((duracion_360 / 1.2) * 0.82, 0.1)
+		await get_tree().create_timer(espera_360).timeout
 
 	_resetear_posicion_visual()
+	_orientar_visual_hacia(destino)
 
-	# 3. Salto parabólico a la casilla
-	_reproducir_animacion(anim_salto)
+	# 3. Salto parabólico con transición temprana a Idle en el punto más alto para aterrizar limpio
+	var velocidad_salto := 1.0
+	if _anim_player != null and _anim_player.has_animation(anim_salto):
+		var duracion_clip := _anim_player.get_animation(anim_salto).length
+		if duracion_clip > 0.0 and duracion_salto > 0.0:
+			velocidad_salto = (duracion_clip * 0.75) / duracion_salto
+
+	_reproducir_animacion(anim_salto, 0.06, velocidad_salto)
 	var tiempo := 0.0
+	var empezo_aterrizaje := false
 
 	while tiempo < duracion_salto:
 		tiempo += get_process_delta_time()
@@ -160,6 +159,13 @@ func _realizar_secuencia_salto(destino: Vector3, es_victoria: bool) -> void:
 		var altura_arco := 4.0 * altura_salto * t * (1.0 - t)
 		var pos_base := origen.lerp(destino, t)
 		global_position = pos_base + Vector3(0, altura_arco, 0)
+		_orientar_visual_hacia(destino)
+
+		# Justo al empezar a descender (t >= 0.55), mezcla hacia Idle para caer con los pies firmes
+		if t >= 0.55 and not empezo_aterrizaje:
+			empezo_aterrizaje = true
+			if not es_victoria:
+				_reproducir_animacion(anim_idle, 0.22)
 
 		await get_tree().process_frame
 
@@ -169,15 +175,53 @@ func _realizar_secuencia_salto(destino: Vector3, es_victoria: bool) -> void:
 	# 4. Victoria si llega al final
 	if es_victoria:
 		if _anim_player != null and _anim_player.has_animation(anim_victoria):
-			_reproducir_animacion(anim_victoria)
+			_reproducir_animacion(anim_victoria, 0.12)
 			await _anim_player.animation_finished
 			_resetear_posicion_visual()
 
 	_saltando = false
-	_reproducir_animacion(anim_idle)
+	_mirar_hacia_siguiente_punto()
+	if es_victoria:
+		_reproducir_animacion(anim_idle, 0.15)
 
 
-# Función para regresar la cámara a la vista panorámica inicial cuando termina la ronda
+# AMBOS modelos (Robot y ROBOT!_3) tienen su frente en +Z, por eso use_model_front = true en ambos
+func _orientar_visual_hacia(punto_objetivo: Vector3) -> void:
+	if nodo_visual == null:
+		return
+	var dir := punto_objetivo - global_position
+	dir.y = 0.0
+	if dir.length_squared() > 0.001:
+		nodo_visual.look_at(global_position + dir, Vector3.UP, true)
+
+
+func _mirar_hacia_siguiente_punto() -> void:
+	if _puntos_path.size() > 1 and _indice_siguiente < _puntos_path.size():
+		var siguiente := _puntos_path[_indice_siguiente] + Vector3(0, desfase_altura, 0)
+		_orientar_visual_hacia(siguiente)
+
+
+func _buscar_nombres_animaciones(modelo: Node3D) -> void:
+	if _anim_player == null:
+		_anim_player = _buscar_animation_player(modelo)
+
+	if _anim_player != null:
+		var lista := _anim_player.get_animation_list()
+
+		if not _anim_player.has_animation(anim_salto):
+			for nombre in lista:
+				var lower := String(nombre).to_lower()
+				if ("salto" in lower or "jump" in lower) and not ("360" in lower or "720" in lower or "doble" in lower):
+					anim_salto = nombre
+					break
+
+		if not _anim_player.has_animation(anim_idle):
+			for nombre in lista:
+				if "idle" in String(nombre).to_lower():
+					anim_idle = nombre
+					break
+
+
 func restablecer_camara_principal() -> void:
 	camara_activa = false
 	if camara_dinamica and camera_node != null and _camara_inicial_guardada:
@@ -191,16 +235,17 @@ func _resetear_posicion_visual() -> void:
 		nodo_visual.position = _posicion_visual_base
 
 
-# Asigna el modelo 3D que usa este jugador (por ejemplo, el personaje elegido en la
-# selección) y vuelve a buscar su AnimationPlayer. Lo llama CicloRonda al empezar.
-func usar_modelo(modelo: Node3D) -> void:
+func usar_modelo(modelo: Node3D, _invertir: bool = false) -> void:
 	nodo_visual = modelo
 	_posicion_visual_base = modelo.position
 	_anim_player = _buscar_animation_player(modelo)
-	_reproducir_animacion(anim_idle)
+	_buscar_nombres_animaciones(modelo)
+	_mirar_hacia_siguiente_punto()
+	call_deferred("_mirar_hacia_siguiente_punto")
+	_reproducir_animacion(anim_idle, 0.0)
 
 
-func _reproducir_animacion(nombre_anim: StringName) -> void:
+func _reproducir_animacion(nombre_anim: StringName, mezcla: float = 0.12, velocidad: float = 1.0) -> void:
 	if _anim_player == null:
 		_anim_player = _buscar_animation_player(self)
 
@@ -212,7 +257,7 @@ func _reproducir_animacion(nombre_anim: StringName) -> void:
 			else:
 				anim.loop_mode = Animation.LOOP_NONE
 
-		_anim_player.play(nombre_anim)
+		_anim_player.play(nombre_anim, mezcla, velocidad)
 
 
 func _buscar_animation_player(nodo: Node) -> AnimationPlayer:

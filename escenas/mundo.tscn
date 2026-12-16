@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dpxpsogn20jx8" path="res://escenas/jugador/jugador.gd" id="1_5sfon"]
 [ext_resource type="PackedScene" uid="uid://crrj8kuki15kf" path="res://mapa/mapa_isla_base.tscn" id="2_bqhdr"]
-[ext_resource type="PackedScene" path="res://jugadores/jugador_2/ROBOT!_3.glb" id="2_ly0wt"]
-[ext_resource type="PackedScene" path="res://jugadores/jugador_1/Robot.glb" id="3_ly0wt"]
+[ext_resource type="PackedScene" uid="uid://byvtnffk77sxf" path="res://jugadores/jugador_2/ROBOT!_3.glb" id="2_ly0wt"]
+[ext_resource type="PackedScene" uid="uid://chs4mt2etjvp" path="res://jugadores/jugador_1/Robot.glb" id="3_ly0wt"]
 [ext_resource type="PackedScene" uid="uid://ba0tjdqnfix6t" path="res://interfaz/hud/hud.tscn" id="5_txhqv"]
 [ext_resource type="PackedScene" uid="uid://b8ssryaxprgg8" path="res://interfaz/dado/dado.tscn" id="6_mb57o"]
 [ext_resource type="PackedScene" uid="uid://chqwbv4pvljyl" path="res://interfaz/preguntas/preguntas.tscn" id="7_jh10v"]
@@ -60,6 +60,9 @@ camino_node = NodePath("../Camino plataformas jugador 2")
 
 [node name="Robot" parent="Jugador1" unique_id=2120732835 instance=ExtResource("3_ly0wt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.094946384, 0, 0.13211012)
+
+[node name="Patas_Back" parent="Jugador1/Robot/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2120732835, 765150089) index="1" unique_id=447813434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0659132, 0, 0.14633083)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Jugador1" unique_id=2125524253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.120045, 1.581281, 1.284929)
@@ -137,6 +140,79 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1227427, 6.116485, 27.1186
 [node name="Mapa Isla Base2" parent="Mapa" unique_id=462540259 instance=ExtResource("2_bqhdr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.73, 16.5)
 
+[node name="Mar" type="Node3D" parent="." unique_id=1519625636]
+transform = Transform3D(1, 0, 0, 0, 0.99918216, 0.040433865, 0, -0.040433865, 0.99918216, 282.89346, 1, 805.5035)
+
+[node name="Agua" type="MeshInstance3D" parent="Mar" unique_id=1626942058]
+transform = Transform3D(1, 0, 0, 0, 0.9991823, -0.04043386, 0, 0.04043386, 0.9991823, -282.99185, 32.56472, -804.7237)
+material_override = SubResource("ShaderMaterial_abslf")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mg33e")
+script = ExtResource("10_jh10v")
+
+[node name="Agua2" type="MeshInstance3D" parent="Mar" unique_id=1008273269]
+transform = Transform3D(1, 0, 0, 0, 0.9991823, -0.04043387, 0, 0.04043387, 0.9991823, -283.39658, 20.457863, -505.54474)
+material_override = SubResource("ShaderMaterial_abslf")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mg33e")
+script = ExtResource("10_jh10v")
+
+[node name="Agua5" type="MeshInstance3D" parent="Mar" unique_id=1423110572]
+transform = Transform3D(1, 0, 0, 0, 0.99921113, -0.03971553, 0, 0.03971553, 0.99921113, -283.39658, 8.910961, -220.20337)
+material_override = SubResource("ShaderMaterial_abslf")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mg33e")
+script = ExtResource("10_jh10v")
+
+[node name="Agua7" type="MeshInstance3D" parent="Mar" unique_id=1411980786]
+transform = Transform3D(1, 0, 0, 0, 0.99930656, 0.037236955, 0, -0.037236955, 0.99930656, -283.39658, 0, 0)
+material_override = SubResource("ShaderMaterial_abslf")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mg33e")
+script = ExtResource("10_jh10v")
+
+[node name="Agua9" type="MeshInstance3D" parent="Mar" unique_id=862670407]
+transform = Transform3D(1, 0, 0, 0, 1, 3.7252903e-09, 0, -3.7252903e-09, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_abslf")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mg33e")
+script = ExtResource("10_jh10v")
+
+[node name="Agua10" type="MeshInstance3D" parent="Mar" unique_id=539131430]
+transform = Transform3D(1, 0, 0, 0, 0.9999133, -0.013169508, 0, 0.013169508, 0.9999133, 0, 12.807043, -316.4814)
+material_override = SubResource("ShaderMaterial_abslf")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mg33e")
+script = ExtResource("10_jh10v")
+
+[node name="Agua8" type="MeshInstance3D" parent="Mar" unique_id=301414500]
+transform = Transform3D(1, 0, 0, 0, 0.99930656, 0.037236955, 0, -0.037236955, 0.99930656, -582.50183, 0, 0)
+material_override = SubResource("ShaderMaterial_abslf")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mg33e")
+script = ExtResource("10_jh10v")
+
+[node name="Agua6" type="MeshInstance3D" parent="Mar" unique_id=1901437682]
+transform = Transform3D(1, 0, 0, 0, 0.99921113, -0.03971553, 0, 0.03971553, 0.99921113, -578.3943, 8.910961, -220.20337)
+material_override = SubResource("ShaderMaterial_abslf")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mg33e")
+script = ExtResource("10_jh10v")
+
+[node name="Agua3" type="MeshInstance3D" parent="Mar" unique_id=1159002288]
+transform = Transform3D(0.99942493, 0.03390813, 0, -0.033905268, 0.99934065, -0.012992026, -0.0004405353, 0.012984557, 0.99991566, -583.3533, 26.485325, -507.77158)
+material_override = SubResource("ShaderMaterial_abslf")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mg33e")
+script = ExtResource("10_jh10v")
+
+[node name="Agua4" type="MeshInstance3D" parent="Mar" unique_id=1406305498]
+transform = Transform3D(0.99785644, 0.035367727, -0.055061053, -0.035653885, 0.9993553, -0.0042231902, 0.054876186, 0.0061772875, 0.9984741, -578.2822, 33.40068, -806.81287)
+material_override = SubResource("ShaderMaterial_abslf")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mg33e")
+script = ExtResource("10_jh10v")
+
 [node name="Hud" parent="." unique_id=1378635125 instance=ExtResource("5_txhqv")]
 
 [node name="Dado" parent="." unique_id=1442596752 instance=ExtResource("6_mb57o")]
@@ -153,77 +229,7 @@ camara_general = NodePath("../Cámara y luz/Camera3D")
 
 [node name="MenuPausa" parent="." unique_id=1441773630 instance=ExtResource("10_kckb2")]
 
-[node name="Agua" type="MeshInstance3D" parent="." unique_id=1626942058]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5031128, 1, 299.54495)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.99999976, 0.000718916, 0, -0.000718916, 0.99999976, -0.5031128, 1, 585.1199)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua7" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.99698365, 0.077612326, 0, -0.077612326, 0.99698365, -0.5031128, 1, 805.5035)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua9" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.99918216, 0.040433865, 0, -0.040433865, 0.99918216, 282.89346, 1, 805.5035)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua10" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.999628, 0.027271617, 0, -0.027271617, 0.999628, 282.89346, 1, 488.763)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua8" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.99698365, 0.077612326, 0, -0.077612326, 0.99698365, -299.60834, 1, 805.5035)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua6" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.99999976, 0.000718916, 0, -0.000718916, 0.99999976, -295.50085, 1, 585.1199)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.99942493, 0.03390813, 0, -0.03389535, 0.99904835, 0.02744905, 0.00093074597, -0.027433265, 0.9996232, -300.4598, 6.932495, 297.07623)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua4" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.99785644, 0.035367727, -0.055061053, -0.03340587, 0.99878776, 0.03615243, 0.056272928, -0.03423556, 0.99782825, -295.38873, 1.7508011, -2.0001068)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1546377261]
 environment = SubResource("Environment_v0ik2")
 
 [editable path="Jugador1/Robot"]
