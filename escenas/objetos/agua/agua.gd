@@ -42,9 +42,9 @@ func _crear_material_si_falta() -> void:
 
 
 # Nivel de agua = total de vidas perdidas entre los dos jugadores.
+# Se cuenta lo perdido, no lo que queda: recuperar vidas con sucres no baja el agua.
 func _nivel_actual() -> int:
-	var vidas_totales: int = EstadoJuego.VIDAS_INICIALES * 2
-	return vidas_totales - EstadoJuego.vidas_de(1) - EstadoJuego.vidas_de(2)
+	return EstadoJuego.total_vidas_perdidas()
 
 
 # Cuántas subidas caben antes de que alguien pierda la partida: con 3 vidas cada

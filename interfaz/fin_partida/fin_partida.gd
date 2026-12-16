@@ -51,16 +51,19 @@ func _rellenar(panel: Panel, titulo: Label, resumen: Label, jugador: int, gano: 
 	titulo.add_theme_color_override("font_color", color_titulo_gana if gano else color_titulo_pierde)
 
 	var vidas: int = EstadoJuego.vidas_de(jugador)
-	var vidas_perdidas: int = EstadoJuego.VIDAS_INICIALES - vidas
+	var vidas_perdidas: int = EstadoJuego.vidas_perdidas_de(jugador)
+	# Se muestran hasta 5 corazones para que el texto quepa, y el número real.
+	var corazones: String = "♥".repeat(mini(vidas, 5))
+	var perdidos: String = "♡".repeat(mini(vidas_perdidas, 5))
 	# Cada acierto suma una casilla, así que las casillas son los aciertos.
-	resumen.text = "%s\nAciertos: %d de %d\nVidas: %s%s (%d de %d)\nSucres: %d" % [
+	resumen.text = "%s\nAciertos: %d de %d\nVidas: %s (%d)\nPerdidas: %s (%d)\nSucres: %d" % [
 		EstadoJuego.nombre_de(jugador),
 		EstadoJuego.obtener_casillas(jugador),
 		EstadoJuego.CASILLAS_PARA_GANAR,
-		"♥".repeat(vidas),
-		"♡".repeat(vidas_perdidas),
+		corazones,
 		vidas,
-		EstadoJuego.VIDAS_INICIALES,
+		perdidos,
+		vidas_perdidas,
 		EstadoJuego.sucres_de(jugador),
 	]
 

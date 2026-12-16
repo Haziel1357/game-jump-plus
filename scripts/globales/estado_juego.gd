@@ -10,6 +10,8 @@ signal casillas_cambiadas(jugador: int, total: int)
 signal sucres_cambiados(jugador: int, total: int)
 
 const VIDAS_INICIALES := 3
+# Tope alto para que los corazones se puedan acumular sin límite práctico.
+const VIDAS_MAXIMAS := 99
 # Casillas que debe recorrer un jugador para ganar la partida.
 const CASILLAS_PARA_GANAR := 6
 
@@ -20,6 +22,9 @@ var casillas_recorridas: Dictionary[int, int] = {1: 0, 2: 0}
 
 # Sucres que lleva cada jugador. La llave es el número de jugador.
 var sucres: Dictionary[int, int] = {1: 0, 2: 0}
+
+# Vidas que ha perdido cada jugador en la partida (para el agua y el resumen).
+var vidas_perdidas: Dictionary[int, int] = {1: 0, 2: 0}
 
 var jugador_1: Dictionary = {
 	"nombre": "Jugador 1",
@@ -54,6 +59,7 @@ func reiniciar_seleccion() -> void:
 	jugador_2 = {"nombre": "Jugador 2", "personaje": 1, "listo": false, "vidas": VIDAS_INICIALES}
 	reiniciar_casillas()
 	reiniciar_sucres()
+	reiniciar_vidas_perdidas()
 
 
 # Vuelve a empezar la partida conservando nombres y personajes elegidos.
@@ -62,6 +68,7 @@ func reiniciar_partida() -> void:
 	jugador_2["vidas"] = VIDAS_INICIALES
 	reiniciar_casillas()
 	reiniciar_sucres()
+	reiniciar_vidas_perdidas()
 
 
 func ambos_listos() -> bool:
@@ -72,7 +79,10 @@ func restar_vida(jugador: int) -> void:
 	var datos: Dictionary = _datos_jugador(jugador)
 	if datos.is_empty():
 		return
-	datos["vidas"] = maxi(0, int(datos["vidas"]) - 1)
+	var actual: int = int(datos["vidas"])
+	if actual > 0:
+		vidas_perdidas[jugador] += 1
+	datos["vidas"] = maxi(0, actual - 1)
 	vidas_cambiadas.emit(jugador, datos["vidas"])
 
 
@@ -81,12 +91,27 @@ func sumar_vida(jugador: int, cantidad: int = 1) -> void:
 	var datos: Dictionary = _datos_jugador(jugador)
 	if datos.is_empty():
 		return
-	datos["vidas"] = mini(VIDAS_INICIALES, int(datos["vidas"]) + cantidad)
+	datos["vidas"] = mini(VIDAS_MAXIMAS, int(datos["vidas"]) + cantidad)
 	vidas_cambiadas.emit(jugador, datos["vidas"])
 
 
 func vidas_de(jugador: int) -> int:
 	return int(_datos_jugador(jugador).get("vidas", 0))
+
+
+# Vidas perdidas por un jugador y total de la partida.
+func vidas_perdidas_de(jugador: int) -> int:
+	return vidas_perdidas[jugador]
+
+
+func total_vidas_perdidas() -> int:
+	return vidas_perdidas[1] + vidas_perdidas[2]
+
+
+# Deja a todos los jugadores sin vidas perdidas registradas.
+func reiniciar_vidas_perdidas() -> void:
+	for jugador in vidas_perdidas:
+		vidas_perdidas[jugador] = 0
 
 
 func nombre_de(jugador: int) -> String:

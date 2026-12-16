@@ -129,7 +129,7 @@ func _preguntar(jugador: int) -> void:
 	# Antes de la pregunta, el jugador puede cambiar un sucre por un corazón.
 	if hud != null and costo_corazon_por_casilla.has(casilla_visible):
 		var costo: int = int(costo_corazon_por_casilla[casilla_visible])
-		if EstadoJuego.sucres_de(jugador) >= costo and EstadoJuego.vidas_de(jugador) < EstadoJuego.VIDAS_INICIALES:
+		if EstadoJuego.sucres_de(jugador) >= costo and EstadoJuego.vidas_de(jugador) < EstadoJuego.VIDAS_MAXIMAS:
 			hud.preguntar_cambio_sucre(costo)
 			var acepta: bool = await hud.cambio_sucre_respondido
 			if acepta and EstadoJuego.gastar_sucres(jugador, costo):
