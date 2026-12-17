@@ -20,3 +20,12 @@ CLAUDE.md
 AGENTS.md
 normas_trabajo_codificacion.md
 commits_rules.md
+
+# Mapa nuevo: pesa más de 100 MB y GitHub no lo acepta (sin Git LFS).
+# Cada persona lo descarga aparte y lo copia en la carpeta mapa/.
+# Godot extrae solo sus texturas a mapa/textures/ al importarlo.
+# (Los archivos que ya estaban en Git dentro de mapa/textures/ siguen en Git.)
+mapa/Mapa Isla Base7.blend
+mapa/Mapa Isla Base7.blend.import
+mapa/Mapa Isla Base7.blend1
+mapa/textures/

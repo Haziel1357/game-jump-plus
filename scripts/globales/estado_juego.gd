@@ -12,7 +12,7 @@ signal sucres_cambiados(jugador: int, total: int)
 const VIDAS_INICIALES := 3
 # Tope alto para que los corazones se puedan acumular sin límite práctico.
 const VIDAS_MAXIMAS := 99
-# Casillas que debe recorrer un jugador para ganar la partida.
+# Casillas por defecto para ganar si el nivel no dice otra cosa.
 const CASILLAS_PARA_GANAR := 6
 
 var personajes: Array = []
@@ -20,8 +20,15 @@ var personajes: Array = []
 # Casillas que lleva recorridas cada jugador. La llave es el número de jugador.
 var casillas_recorridas: Dictionary[int, int] = {1: 0, 2: 0}
 
+# Casillas que le faltan a cada jugador para ganar. Cada camino del mapa mide
+# distinto, así que el nivel lo fija con fijar_meta() al empezar.
+var casillas_meta: Dictionary[int, int] = {1: CASILLAS_PARA_GANAR, 2: CASILLAS_PARA_GANAR}
+
 # Sucres que lleva cada jugador. La llave es el número de jugador.
 var sucres: Dictionary[int, int] = {1: 0, 2: 0}
+
+# Respuestas correctas acumuladas por cada jugador (sirven para ganar sucres).
+var aciertos: Dictionary[int, int] = {1: 0, 2: 0}
 
 # Vidas que ha perdido cada jugador en la partida (para el agua y el resumen).
 var vidas_perdidas: Dictionary[int, int] = {1: 0, 2: 0}
@@ -59,6 +66,7 @@ func reiniciar_seleccion() -> void:
 	jugador_2 = {"nombre": "Jugador 2", "personaje": 1, "listo": false, "vidas": VIDAS_INICIALES}
 	reiniciar_casillas()
 	reiniciar_sucres()
+	reiniciar_aciertos()
 	reiniciar_vidas_perdidas()
 
 
@@ -68,6 +76,7 @@ func reiniciar_partida() -> void:
 	jugador_2["vidas"] = VIDAS_INICIALES
 	reiniciar_casillas()
 	reiniciar_sucres()
+	reiniciar_aciertos()
 	reiniciar_vidas_perdidas()
 
 
@@ -160,6 +169,20 @@ func obtener_casillas(jugador: int) -> int:
 	return casillas_recorridas[jugador]
 
 
+# Fija cuántas casillas debe recorrer el jugador para ganar (el largo de su camino).
+# Avisa por 'casillas_cambiadas' para que el HUD muestre el nuevo "x/total".
+func fijar_meta(jugador: int, total: int) -> void:
+	if total <= 0:
+		return
+	casillas_meta[jugador] = total
+	casillas_cambiadas.emit(jugador, casillas_recorridas[jugador])
+
+
+# Casillas que debe recorrer ese jugador para ganar.
+func meta_de(jugador: int) -> int:
+	return casillas_meta[jugador]
+
+
 # Deja a todos los jugadores en la casilla de salida.
 func reiniciar_casillas() -> void:
 	for jugador in casillas_recorridas:
@@ -185,6 +208,18 @@ func gastar_sucres(jugador: int, cantidad: int = 1) -> bool:
 # Devuelve cuántos sucres lleva el jugador.
 func sucres_de(jugador: int) -> int:
 	return sucres[jugador]
+
+
+# Suma una respuesta correcta al jugador y devuelve su total acumulado.
+func sumar_acierto(jugador: int) -> int:
+	aciertos[jugador] += 1
+	return aciertos[jugador]
+
+
+# Deja a todos los jugadores sin aciertos contados.
+func reiniciar_aciertos() -> void:
+	for jugador in aciertos:
+		aciertos[jugador] = 0
 
 
 # Deja a todos los jugadores sin sucres.

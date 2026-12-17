@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtpd74kd2c7lc"]
 
 [ext_resource type="Script" uid="uid://dpxpsogn20jx8" path="res://escenas/jugador/jugador.gd" id="1_5sfon"]
-[ext_resource type="PackedScene" uid="uid://crrj8kuki15kf" path="res://mapa/mapa_isla_base.tscn" id="2_bqhdr"]
+[ext_resource type="Script" path="res://escenas/objetos/mapa/cargador_mapa.gd" id="11_mapa"]
 [ext_resource type="PackedScene" uid="uid://byvtnffk77sxf" path="res://jugadores/jugador_2/ROBOT!_3.glb" id="2_ly0wt"]
 [ext_resource type="PackedScene" uid="uid://chs4mt2etjvp" path="res://jugadores/jugador_1/Robot.glb" id="3_ly0wt"]
 [ext_resource type="PackedScene" uid="uid://ba0tjdqnfix6t" path="res://interfaz/hud/hud.tscn" id="5_txhqv"]
@@ -56,12 +56,12 @@ fov = 92.95577
 [node name="Jugador1" type="CharacterBody3D" parent="." unique_id=148476643 node_paths=PackedStringArray("camino_node")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_5sfon")
-camino_node = NodePath("../Camino plataformas jugador 2")
+camino_node = NodePath("../Camino izquierda")
 
 [node name="Robot" parent="Jugador1" unique_id=2120732835 instance=ExtResource("3_ly0wt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.094946384, 0, 0.13211012)
 
-[node name="Patas_Back" parent="Jugador1/Robot/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2120732835, 765150089) index="1" unique_id=447813434]
+[node name="Patas_Back" parent="Jugador1/Robot/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2120732835, 1689241170) index="1" unique_id=1947902156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0659132, 0, 0.14633083)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Jugador1" unique_id=2125524253]
@@ -76,7 +76,7 @@ fov = 70.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7981486, 0.96, 4.1563516)
 up_direction = Vector3(0.8792703, 0.47632322, 0)
 script = ExtResource("1_5sfon")
-camino_node = NodePath("../Camino plataformas jugador 1")
+camino_node = NodePath("../Camino derecha")
 
 [node name="ROBOT!_3" parent="Jugador2" unique_id=827052337 instance=ExtResource("2_ly0wt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5620437, 0)
@@ -89,56 +89,246 @@ shape = SubResource("CapsuleShape3D_mg33e")
 transform = Transform3D(-0.7499071, 0.2890721, -0.59504336, -0.08448921, 0.8502616, 0.5195352, 0.65612566, 0.4398778, -0.6131938, -1.9228234, 2.7343767, -1.9876206)
 fov = 70.0
 
-[node name="Camino plataformas jugador 1" type="Node3D" parent="." unique_id=886244325]
+[node name="Camino izquierda" type="Node3D" parent="." unique_id=1672007182]
 
-[node name="Marker3D 1" type="Marker3D" parent="Camino plataformas jugador 1" unique_id=2001330650]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7835083, 0.65927076, 3.844028)
+[node name="Casilla 00 (Salida)" type="Marker3D" parent="Camino izquierda" unique_id=1213198981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.524, 5.018, -15.864)
 
-[node name="Marker3D 2" type="Marker3D" parent="Camino plataformas jugador 1" unique_id=927880681]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.529617, 1.0583944, 8.348381)
+[node name="Casilla 01 (Concha 1)" type="Marker3D" parent="Camino izquierda" unique_id=1163671275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.04, 1.613, -12.238)
 
-[node name="Marker3D 3" type="Marker3D" parent="Camino plataformas jugador 1" unique_id=872011490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.402271, 1.5287044, 13.177699)
+[node name="Casilla 02 (Concha 4)" type="Marker3D" parent="Camino izquierda" unique_id=472745643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.702, 2.289, -8.342)
 
-[node name="Marker3D 4" type="Marker3D" parent="Camino plataformas jugador 1" unique_id=1558542140]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4085937, 2.3675523, 17.691748)
+[node name="Casilla 03 (Concha 41)" type="Marker3D" parent="Camino izquierda" unique_id=392419243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.209, 2.912, -2.94)
 
-[node name="Marker3D 5" type="Marker3D" parent="Camino plataformas jugador 1" unique_id=301224766]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.297388, 3.854186, 20.459028)
+[node name="Casilla 04 (Concha 3)" type="Marker3D" parent="Camino izquierda" unique_id=1996920734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.016, 4.054, 1.93)
 
-[node name="Marker3D 6" type="Marker3D" parent="Camino plataformas jugador 1" unique_id=1570579258]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.517923, 6.552468, 24.352135)
+[node name="Casilla 05 (Concha 0)" type="Marker3D" parent="Camino izquierda" unique_id=1173912004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.337, 5.542, 8.109)
 
-[node name="Marker3D 7" type="Marker3D" parent="Camino plataformas jugador 1" unique_id=58465746]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0536747, 6.603295, 27.158741)
+[node name="Casilla 06 (Concha 48)" type="Marker3D" parent="Camino izquierda" unique_id=1405325061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.641, 1.792, 14.724)
 
-[node name="Camino plataformas jugador 2" type="Node3D" parent="." unique_id=1591876700]
+[node name="Casilla 07 (Concha 38)" type="Marker3D" parent="Camino izquierda" unique_id=212230315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.757, 2.507, 15.015)
 
-[node name="Marker3D 1" type="Marker3D" parent="Camino plataformas jugador 2" unique_id=883467657]
-transform = Transform3D(0.9996954, 0, 0.024680465, 0, 1, 0, -0.024680465, 0, 0.9996954, -2.4595885, 1.3447664, 2.8375387)
+[node name="Casilla 08 (Concha 49)" type="Marker3D" parent="Camino izquierda" unique_id=525668180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.747, 1.577, 16.98)
 
-[node name="Marker3D 6" type="Marker3D" parent="Camino plataformas jugador 2" unique_id=1789271639]
-transform = Transform3D(0.99999994, 0, 1.8626451e-09, 0, 1, 0, -1.8626451e-09, 0, 0.99999994, -0.7174084, 2.666224, 8.084355)
+[node name="Casilla 09 (Concha 50)" type="Marker3D" parent="Camino izquierda" unique_id=1736124975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.527, 1.639, 18.183)
 
-[node name="Marker3D 2" type="Marker3D" parent="Camino plataformas jugador 2" unique_id=1955686006]
-transform = Transform3D(0.9996954, 0, 0.024680465, 0, 1, 0, -0.024680465, 0, 0.9996954, 1.1240017, 3.9670248, 11.840578)
+[node name="Casilla 10 (Concha 51)" type="Marker3D" parent="Camino izquierda" unique_id=295570473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.533, 4.208, 19.461)
 
-[node name="Marker3D 3" type="Marker3D" parent="Camino plataformas jugador 2" unique_id=2025090181]
-transform = Transform3D(0.9996954, 0, 0.024680465, 0, 1, 0, -0.024680465, 0, 0.9996954, 2.9013565, 4.2520995, 16.077026)
+[node name="Casilla 11 (Concha 2)" type="Marker3D" parent="Camino izquierda" unique_id=1657061297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.824, 6.695, 21.68)
 
-[node name="Marker3D 4" type="Marker3D" parent="Camino plataformas jugador 2" unique_id=1429526968]
-transform = Transform3D(0.9996954, 0, 0.024680465, 0, 1, 0, -0.024680465, 0, 0.9996954, 2.4815016, 3.5903492, 20.840586)
+[node name="Casilla 12 (Concha 53)" type="Marker3D" parent="Camino izquierda" unique_id=701253617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.709, 8.694, 20.16)
 
-[node name="Marker3D 5" type="Marker3D" parent="Camino plataformas jugador 2" unique_id=403327356]
-transform = Transform3D(0.9996954, 0, 0.024680465, 0, 1, 0, -0.024680465, 0, 0.9996954, 1.6338079, 4.703686, 24.50232)
+[node name="Casilla 13 (Concha 52)" type="Marker3D" parent="Camino izquierda" unique_id=813667975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.067, 10.25, 24.326)
 
-[node name="Marker3D 7" type="Marker3D" parent="Camino plataformas jugador 2" unique_id=1573100731]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1227427, 6.116485, 27.118677)
+[node name="Casilla 14 (Concha 54)" type="Marker3D" parent="Camino izquierda" unique_id=1983696379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.008, 11.108, 23.858)
+
+[node name="Casilla 15 (Concha 55)" type="Marker3D" parent="Camino izquierda" unique_id=1229179674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.772, 11.365, 29.355)
+
+[node name="Casilla 16 (Concha 56)" type="Marker3D" parent="Camino izquierda" unique_id=438702802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.191, 12.61, 31.588)
+
+[node name="Casilla 17 (Concha 57)" type="Marker3D" parent="Camino izquierda" unique_id=1078654580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.252, 11.565, 37.804)
+
+[node name="Casilla 18 (Concha 58)" type="Marker3D" parent="Camino izquierda" unique_id=1445421701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.526, 10.696, 44.695)
+
+[node name="Casilla 19 (Concha 59)" type="Marker3D" parent="Camino izquierda" unique_id=1412209549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.995, 10.167, 50.634)
+
+[node name="Casilla 20 (Concha 60)" type="Marker3D" parent="Camino izquierda" unique_id=1052063913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.155, 10.242, 56.348)
+
+[node name="Casilla 21 (Concha 61)" type="Marker3D" parent="Camino izquierda" unique_id=349284631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.972, 8.699, 63.365)
+
+[node name="Casilla 22 (Concha 62)" type="Marker3D" parent="Camino izquierda" unique_id=874311288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.134, 6.527, 71.282)
+
+[node name="Casilla 23 (Concha 64)" type="Marker3D" parent="Camino izquierda" unique_id=1024649724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.021, 5.975, 77.119)
+
+[node name="Casilla 24 (Concha 65)" type="Marker3D" parent="Camino izquierda" unique_id=989833299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.222, 5.572, 81.257)
+
+[node name="Casilla 25 (Concha 66)" type="Marker3D" parent="Camino izquierda" unique_id=870002266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.699, 4.675, 86.858)
+
+[node name="Casilla 26 (Concha 67)" type="Marker3D" parent="Camino izquierda" unique_id=1779540021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.466, 4.113, 89.961)
+
+[node name="Casilla 27 (Concha 68)" type="Marker3D" parent="Camino izquierda" unique_id=112349059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.995, 4.635, 94.728)
+
+[node name="Casilla 28 (Concha 69)" type="Marker3D" parent="Camino izquierda" unique_id=1802275557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.192, 4.835, 101.721)
+
+[node name="Casilla 29 (Concha 70)" type="Marker3D" parent="Camino izquierda" unique_id=582495091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.335, 5.519, 108.009)
+
+[node name="Casilla 30 (Concha 71)" type="Marker3D" parent="Camino izquierda" unique_id=1635035119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.583, 4.57, 102.917)
+
+[node name="Casilla 31 (Concha 72)" type="Marker3D" parent="Camino izquierda" unique_id=487802046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.424, 3.177, 115.08)
+
+[node name="Casilla 32 (Concha 37)" type="Marker3D" parent="Camino izquierda" unique_id=606969115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.242, 3.034, 119.878)
+
+[node name="Casilla 33 (Concha 44)" type="Marker3D" parent="Camino izquierda" unique_id=148671006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.365, 2.914, 125.674)
+
+[node name="Casilla 34 (Concha 46)" type="Marker3D" parent="Camino izquierda" unique_id=499040433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.185, 2.998, 130.937)
+
+[node name="Casilla 35 (Concha 40)" type="Marker3D" parent="Camino izquierda" unique_id=1297642293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.629, 6.992, 136.605)
+
+[node name="Casilla 36 (Concha 43)" type="Marker3D" parent="Camino izquierda" unique_id=445953214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.417, 9.711, 140.164)
+
+[node name="Casilla 37 (Concha 42)" type="Marker3D" parent="Camino izquierda" unique_id=1461844942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.852, 11.074, 143.982)
+
+[node name="Casilla 38 (Meta)" type="Marker3D" parent="Camino izquierda" unique_id=940088945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.64, 11.12, 150.0)
+
+[node name="Camino derecha" type="Node3D" parent="." unique_id=873392789]
+
+[node name="Casilla 00 (Salida)" type="Marker3D" parent="Camino derecha" unique_id=835311701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.124, 5.018, -15.864)
+
+[node name="Casilla 01 (Concha 5)" type="Marker3D" parent="Camino derecha" unique_id=724958978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.038, 1.91, -13.306)
+
+[node name="Casilla 02 (Concha 6)" type="Marker3D" parent="Camino derecha" unique_id=567579418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.363, 2.732, -8.453)
+
+[node name="Casilla 03 (Concha 47)" type="Marker3D" parent="Camino derecha" unique_id=1036384700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.68, 3.76, -4.569)
+
+[node name="Casilla 04 (Concha 94)" type="Marker3D" parent="Camino derecha" unique_id=1575972668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.758, 3.78, -0.146)
+
+[node name="Casilla 05 (Concha 39)" type="Marker3D" parent="Camino derecha" unique_id=353125720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.474, 3.762, 5.014)
+
+[node name="Casilla 06 (Concha 7)" type="Marker3D" parent="Camino derecha" unique_id=1872036017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.014, 2.84, 7.129)
+
+[node name="Casilla 07 (Concha 8)" type="Marker3D" parent="Camino derecha" unique_id=1348241125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.591, 1.706, 7.876)
+
+[node name="Casilla 08 (Concha 11)" type="Marker3D" parent="Camino derecha" unique_id=1633989764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.301, 1.617, 7.835)
+
+[node name="Casilla 09 (Concha 26)" type="Marker3D" parent="Camino derecha" unique_id=811697736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.242, 2.878, 8.816)
+
+[node name="Casilla 10 (Concha 10)" type="Marker3D" parent="Camino derecha" unique_id=806137931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.511, 4.358, 10.981)
+
+[node name="Casilla 11 (Concha 12)" type="Marker3D" parent="Camino derecha" unique_id=1209128498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.799, 4.316, 8.058)
+
+[node name="Casilla 12 (Concha 17)" type="Marker3D" parent="Camino derecha" unique_id=1050580530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.947, 5.64, 14.859)
+
+[node name="Casilla 13 (Concha 25)" type="Marker3D" parent="Camino derecha" unique_id=264905735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.2, 6.009, 18.314)
+
+[node name="Casilla 14 (Concha 14)" type="Marker3D" parent="Camino derecha" unique_id=1659463271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.992, 5.297, 21.686)
+
+[node name="Casilla 15 (Concha 18)" type="Marker3D" parent="Camino derecha" unique_id=1622632686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.734, 4.215, 26.21)
+
+[node name="Casilla 16 (Concha 16)" type="Marker3D" parent="Camino derecha" unique_id=575545261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.328, 3.366, 31.296)
+
+[node name="Casilla 17 (Concha 24)" type="Marker3D" parent="Camino derecha" unique_id=617295720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.753, 3.281, 36.052)
+
+[node name="Casilla 18 (Concha 21)" type="Marker3D" parent="Camino derecha" unique_id=1321689090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.498, 4.088, 40.878)
+
+[node name="Casilla 19 (Concha 19)" type="Marker3D" parent="Camino derecha" unique_id=1127376933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.476, 3.845, 42.251)
+
+[node name="Casilla 20 (Concha 90)" type="Marker3D" parent="Camino derecha" unique_id=105237613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.678, 2.49, 50.395)
+
+[node name="Casilla 21 (Concha 91)" type="Marker3D" parent="Camino derecha" unique_id=876567112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.764, 3.6, 54.953)
+
+[node name="Casilla 22 (Concha 92)" type="Marker3D" parent="Camino derecha" unique_id=831062461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.011, 3.566, 59.942)
+
+[node name="Casilla 23 (Concha 93)" type="Marker3D" parent="Camino derecha" unique_id=955859212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.066, 2.459, 64.434)
+
+[node name="Casilla 24 (Concha 27)" type="Marker3D" parent="Camino derecha" unique_id=640054119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.39, 3.433, 68.845)
+
+[node name="Casilla 25 (Concha 28)" type="Marker3D" parent="Camino derecha" unique_id=1590016812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.404, 5.012, 72.412)
+
+[node name="Casilla 26 (Concha 29)" type="Marker3D" parent="Camino derecha" unique_id=1166301588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.984, 5.787, 75.858)
+
+[node name="Casilla 27 (Concha 45)" type="Marker3D" parent="Camino derecha" unique_id=483741193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.985, 6.732, 79.491)
+
+[node name="Casilla 28 (Concha 23)" type="Marker3D" parent="Camino derecha" unique_id=417954436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.066, 6.152, 84.743)
+
+[node name="Casilla 29 (Concha 22)" type="Marker3D" parent="Camino derecha" unique_id=1432027094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.568, 5.302, 88.584)
+
+[node name="Casilla 30 (Concha 31)" type="Marker3D" parent="Camino derecha" unique_id=1113555948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.029, 3.197, 94.134)
+
+[node name="Casilla 31 (Concha 32)" type="Marker3D" parent="Camino derecha" unique_id=946750825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.32, 2.928, 99.013)
+
+[node name="Casilla 32 (Concha 33)" type="Marker3D" parent="Camino derecha" unique_id=1649148289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.077, 3.056, 104.794)
+
+[node name="Casilla 33 (Concha 34)" type="Marker3D" parent="Camino derecha" unique_id=695846659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.853, 3.253, 110.848)
+
+[node name="Casilla 34 (Concha 35)" type="Marker3D" parent="Camino derecha" unique_id=447074321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.643, 3.785, 116.17)
+
+[node name="Casilla 35 (Concha 30)" type="Marker3D" parent="Camino derecha" unique_id=800247705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.325, 5.738, 124.829)
+
+[node name="Casilla 36 (Concha 36)" type="Marker3D" parent="Camino derecha" unique_id=574208275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.654, 8.904, 131.985)
+
+[node name="Casilla 37 (Concha 112)" type="Marker3D" parent="Camino derecha" unique_id=619654503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.138, 11.658, 139.811)
+
+[node name="Casilla 38 (Meta)" type="Marker3D" parent="Camino derecha" unique_id=1029704411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.64, 11.12, 150.0)
 
 [node name="Mapa" type="Node3D" parent="." unique_id=42615888]
-
-[node name="Mapa Isla Base2" parent="Mapa" unique_id=462540259 instance=ExtResource("2_bqhdr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.73, 16.5)
+script = ExtResource("11_mapa")
 
 [node name="Mar" type="Node3D" parent="." unique_id=1519625636]
 transform = Transform3D(1, 0, 0, 0, 0.99918216, 0.040433865, 0, -0.040433865, 0.99918216, 282.89346, 1, 805.5035)

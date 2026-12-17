@@ -2,17 +2,14 @@ extends Node
 
 # Coordina el ciclo del juego:
 # dados -> pregunta al ganador -> pregunta al otro jugador -> dados otra vez.
-# Gana el primer jugador que llegue a EstadoJuego.CASILLAS_PARA_GANAR casillas.
+# Gana el primer jugador que llegue al final de SU camino (EstadoJuego.meta_de).
 # También termina la partida si a un jugador se le acaban las vidas.
 
 # Casillas que avanza un jugador cuando su respuesta es correcta.
 @export var casillas_por_acierto: int = 1
-# Sucres entregados al acertar desde cada casilla: {casilla_visible: cantidad}.
-# La llave es la casilla tal como la cuenta el jugador (1 = casilla de salida),
-# no el contador interno de EstadoJuego, que empieza en 0.
-# Solo está la casilla 3 mientras se prueba; se amplía añadiendo entradas aquí
-# o desde el Inspector, sin volver a tocar la lógica.
-@export var sucres_por_casilla: Dictionary = {3: 1}
+# Cada cuántas respuestas correctas (acumuladas por jugador) se gana 1 sucre.
+# Para probar rápido, bájalo a 1 desde el Inspector (nodo CicloRonda).
+@export var aciertos_por_sucre: int = 10
 # Casilla visible donde se puede cambiar un sucre por un corazón: {casilla: costo}.
 # Se ofrece antes de la pregunta. Se amplía añadiendo entradas al diccionario.
 @export var costo_corazon_por_casilla: Dictionary = {5: 1}
@@ -51,6 +48,10 @@ func _ready() -> void:
 		push_error("CicloRonda: asigna Jugador 1 y Jugador 2 en el Inspector.")
 		return
 	_jugadores = {1: jugador_1, 2: jugador_2}
+	# La meta de cada jugador es el largo de su propio camino (marcadores - 1).
+	for jugador in _jugadores:
+		if _jugadores[jugador].has_method("total_casillas"):
+			EstadoJuego.fijar_meta(jugador, _jugadores[jugador].total_casillas())
 	_poner_personajes_elegidos()
 	# Los jugadores ya no se mueven con la tecla de prueba: solo al acertar.
 	for jugador in _jugadores:
@@ -144,13 +145,13 @@ func _preguntar(jugador: int) -> void:
 	Sonidos.sfx("correcto" if es_correcto else "incorrecto")
 
 	if es_correcto:
-		# El premio se mira en la casilla donde estaba el jugador al responder,
-		# antes de avanzar (casilla_visible ya calculada al empezar el turno).
-		if sucres_por_casilla.has(casilla_visible):
-			var cantidad: int = int(sucres_por_casilla[casilla_visible])
-			EstadoJuego.ganar_sucres(jugador, cantidad)
+		# Cada acierto se cuenta; al llegar a un múltiplo de 'aciertos_por_sucre' (10, 20...)
+		# el jugador gana 1 sucre y sale el cartel en el HUD.
+		var total_aciertos: int = EstadoJuego.sumar_acierto(jugador)
+		if aciertos_por_sucre > 0 and total_aciertos % aciertos_por_sucre == 0:
+			EstadoJuego.ganar_sucres(jugador, 1)
 			if hud != null:
-				hud.mostrar_cartel_sucre(jugador, cantidad, retardo_cartel_sucre)
+				hud.mostrar_cartel_sucre(jugador, 1, retardo_cartel_sucre)
 		EstadoJuego.avanzar(jugador, casillas_por_acierto)
 		# El personaje celebra y salta a la siguiente casilla. 'await' espera a que
 		# terminen sus animaciones antes de seguir con el turno.
@@ -163,7 +164,7 @@ func _preguntar(jugador: int) -> void:
 	await get_tree().create_timer(pausa_tras_animacion, false).timeout
 
 	# ¿Llegó a la meta? Gana ese jugador, aunque el otro no haya contestado aún.
-	if EstadoJuego.obtener_casillas(jugador) >= EstadoJuego.CASILLAS_PARA_GANAR:
+	if EstadoJuego.obtener_casillas(jugador) >= EstadoJuego.meta_de(jugador):
 		await _terminar_partida(jugador)
 	# ¿Se quedó sin vidas? Gana el otro y el agua se lleva a este jugador.
 	elif EstadoJuego.vidas_de(jugador) <= 0:

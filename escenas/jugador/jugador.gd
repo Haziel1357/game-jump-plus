@@ -4,7 +4,12 @@ extends CharacterBody3D
 const TintePersonaje := preload("res://scripts/globales/tinte_personaje.gd")
 
 @export var camino_node: Node3D
+# Duración MÍNIMA de un salto (saltos cortos). Los largos (puentes) duran más:
+# se calcula con 'metros_por_segundo' y nunca pasa de 'duracion_salto_maxima'.
 @export var duracion_salto: float = 0.5
+@export var duracion_salto_maxima: float = 1.6
+@export var metros_por_segundo: float = 9.0
+# Altura del arco en un salto corto; en saltos largos sube hasta el doble.
 @export var altura_salto: float = 1.0
 @export var desfase_altura: float = 0.5
 @export var habilita_tecla_prueba: bool = true
@@ -102,6 +107,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		avanzar_siguiente_punto()
 
 
+## Cuántos saltos tiene su camino (marcadores - 1). Es lo que debe avanzar para ganar.
+func total_casillas() -> int:
+	return maxi(_puntos_path.size() - 1, 0)
+
+
 func responder_correcto() -> void:
 	camara_activa = camara_dinamica
 	await avanzar_siguiente_punto()
@@ -158,21 +168,26 @@ func _realizar_secuencia_salto(destino: Vector3, es_victoria: bool) -> void:
 	_orientar_visual_hacia(destino)
 
 	# 3. Salto parabólico con transición temprana a Idle en el punto más alto para aterrizar limpio
+	# La duración y la altura dependen de la distancia horizontal (los puentes son largos).
+	var distancia := Vector2(destino.x - origen.x, destino.z - origen.z).length()
+	var duracion := clampf(distancia / maxf(metros_por_segundo, 0.1), duracion_salto, maxf(duracion_salto, duracion_salto_maxima))
+	var altura := altura_salto * clampf(distancia / 6.0, 1.0, 2.0)
+
 	var velocidad_salto := 1.0
 	if _anim_player != null and _anim_player.has_animation(anim_salto):
 		var duracion_clip := _anim_player.get_animation(anim_salto).length
-		if duracion_clip > 0.0 and duracion_salto > 0.0:
-			velocidad_salto = (duracion_clip * 0.75) / duracion_salto
+		if duracion_clip > 0.0 and duracion > 0.0:
+			velocidad_salto = (duracion_clip * 0.75) / duracion
 
 	_reproducir_animacion(anim_salto, 0.06, velocidad_salto)
 	var tiempo := 0.0
 	var empezo_aterrizaje := false
 
-	while tiempo < duracion_salto:
+	while tiempo < duracion:
 		tiempo += get_process_delta_time()
-		var t := clampf(tiempo / duracion_salto, 0.0, 1.0)
-		
-		var altura_arco := 4.0 * altura_salto * t * (1.0 - t)
+		var t := clampf(tiempo / duracion, 0.0, 1.0)
+
+		var altura_arco := 4.0 * altura * t * (1.0 - t)
 		var pos_base := origen.lerp(destino, t)
 		global_position = pos_base + Vector3(0, altura_arco, 0)
 		_orientar_visual_hacia(destino)

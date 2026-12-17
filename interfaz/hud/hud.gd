@@ -37,7 +37,7 @@ func _refrescar_jugador(jugador: int) -> void:
 
 # Ejemplo: "Casillas 3/6"
 func _refrescar_casillas(jugador: int) -> void:
-	_paneles[jugador].get_node("Casillas").text = "Casillas %d/%d" % [EstadoJuego.obtener_casillas(jugador), EstadoJuego.CASILLAS_PARA_GANAR]
+	_paneles[jugador].get_node("Casillas").text = "Casillas %d/%d" % [EstadoJuego.obtener_casillas(jugador), EstadoJuego.meta_de(jugador)]
 
 
 # Ejemplo: "Sucres: 2"

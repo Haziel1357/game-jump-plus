@@ -59,7 +59,7 @@ func _rellenar(panel: Panel, titulo: Label, resumen: Label, jugador: int, gano: 
 	resumen.text = "%s\nAciertos: %d de %d\nVidas: %s (%d)\nPerdidas: %s (%d)\nSucres: %d" % [
 		EstadoJuego.nombre_de(jugador),
 		EstadoJuego.obtener_casillas(jugador),
-		EstadoJuego.CASILLAS_PARA_GANAR,
+		EstadoJuego.meta_de(jugador),
 		corazones,
 		vidas,
 		perdidos,
