@@ -6,6 +6,7 @@
 			"modelo": "res://jugadores/jugador_1/Robot.glb",
 			"anim_idle": "Idle_Respiracion",
 			"anim_victoria": "salto_Doble_giro",
+			"invertir_frente": true,
 			"posicion": [
 				-0.094946384,
 				0.0,
@@ -19,6 +20,7 @@
 			"modelo": "res://jugadores/jugador_2/ROBOT!_3.glb",
 			"anim_idle": "Idle",
 			"anim_victoria": "Salto_720",
+			"invertir_frente": false,
 			"posicion": [
 				0.0,
 				0.5620437,

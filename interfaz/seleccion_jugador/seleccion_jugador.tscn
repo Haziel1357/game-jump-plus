@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://djd65qla3omrh"]
 
 [ext_resource type="Script" uid="uid://buf7qkh3yjwh8" path="res://interfaz/seleccion_jugador/seleccion_jugador.gd" id="1_sel01"]
-[ext_resource type="Theme" path="res://recursos/ui/tema_juego.tres" id="99_tema"]
-[ext_resource type="Texture2D" path="res://interfaz/seleccion_jugador/fondo_personaje_1.jpeg" id="fondo_1"]
-[ext_resource type="Texture2D" path="res://interfaz/seleccion_jugador/fondo_personaje_2.jpeg" id="fondo_2"]
-[ext_resource type="Texture2D" path="res://recursos/ui/fondos/portada.png" id="portada_fondo"]
-
-[sub_resource type="Environment" id="Environment_preview"]
-ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.6
+[ext_resource type="Texture2D" uid="uid://cvfpt1oaq6pn1" path="res://interfaz/seleccion_jugador/Designer.png" id="6_hdwqt"]
+[ext_resource type="Theme" uid="uid://cod5ws21hnqvm" path="res://recursos/ui/tema_juego.tres" id="99_tema"]
+[ext_resource type="Texture2D" uid="uid://djydn0w16jrwg" path="res://interfaz/seleccion_jugador/fondo_personaje_1.jpeg" id="fondo_1"]
+[ext_resource type="Texture2D" uid="uid://d2a11r6cdnbxe" path="res://interfaz/seleccion_jugador/fondo_personaje_2.jpeg" id="fondo_2"]
+[ext_resource type="Texture2D" uid="uid://b8gw11b5aya1s" path="res://recursos/ui/fondos/portada.png" id="portada_fondo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.16, 0.18, 0.22, 0.92)
@@ -34,6 +30,11 @@ corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
+
+[sub_resource type="Environment" id="Environment_preview"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nick"]
 content_margin_left = 16.0
@@ -77,10 +78,10 @@ grow_vertical = 2
 theme_override_constants/separation = 30
 
 [node name="Titulo" type="Label" parent="Layout" unique_id=626362030]
+layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("99_tema")
 theme_type_variation = &"EtiquetaBurbuja"
-size_flags_horizontal = 4
-layout_mode = 2
 theme_override_font_sizes/font_size = 52
 text = "Selecciona tu jugador"
 horizontal_alignment = 1
@@ -104,10 +105,10 @@ theme_override_constants/separation = 20
 alignment = 1
 
 [node name="NombreJugador" type="Label" parent="Layout/Paneles/PanelJugador1/Contenido" unique_id=429957180]
+layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("99_tema")
 theme_type_variation = &"EtiquetaBurbujaChica"
-size_flags_horizontal = 4
-layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "Jugador 1"
 horizontal_alignment = 1
@@ -129,6 +130,15 @@ texture = ExtResource("fondo_1")
 expand_mode = 1
 stretch_mode = 6
 
+[node name="TextureRect" type="TextureRect" parent="Layout/Paneles/PanelJugador1/Contenido/Preview" unique_id=1442817706]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 183.0
+offset_right = 675.0
+offset_bottom = 547.0
+texture = ExtResource("6_hdwqt")
+expand_mode = 1
+
 [node name="ViewportPersonaje" type="SubViewportContainer" parent="Layout/Paneles/PanelJugador1/Contenido/Preview" unique_id=789044732]
 layout_mode = 1
 anchors_preset = 15
@@ -142,26 +152,24 @@ stretch = true
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(924, 633)
+size = Vector2i(924, 439)
 render_target_update_mode = 4
 
 [node name="CamaraPreview" type="Camera3D" parent="Layout/Paneles/PanelJugador1/Contenido/Preview/ViewportPersonaje/SubViewport" unique_id=792419154]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 1.8, 4.5)
 fov = 50.0
 
-[node name="LuzPreview" type="DirectionalLight3D" parent="Layout/Paneles/PanelJugador1/Contenido/Preview/ViewportPersonaje/SubViewport"]
-rotation_degrees = Vector3(-45, -30, 0)
+[node name="LuzPreview" type="DirectionalLight3D" parent="Layout/Paneles/PanelJugador1/Contenido/Preview/ViewportPersonaje/SubViewport" unique_id=1363181000]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
 light_energy = 1.2
 
-[node name="AmbientePreview" type="WorldEnvironment" parent="Layout/Paneles/PanelJugador1/Contenido/Preview/ViewportPersonaje/SubViewport"]
+[node name="AmbientePreview" type="WorldEnvironment" parent="Layout/Paneles/PanelJugador1/Contenido/Preview/ViewportPersonaje/SubViewport" unique_id=99957919]
 environment = SubResource("Environment_preview")
 
 [node name="ContenedorModelo" type="Node3D" parent="Layout/Paneles/PanelJugador1/Contenido/Preview/ViewportPersonaje/SubViewport" unique_id=139276789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
 [node name="NombrePersonaje" type="Label" parent="Layout/Paneles/PanelJugador1/Contenido/Preview" unique_id=1316743565]
-theme = ExtResource("99_tema")
-theme_type_variation = &"EtiquetaBurbujaChica"
 visible = false
 layout_mode = 1
 anchors_preset = 7
@@ -175,6 +183,8 @@ offset_right = 120.0
 offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("99_tema")
+theme_type_variation = &"EtiquetaBurbujaChica"
 theme_override_font_sizes/font_size = 40
 text = "Rojo"
 horizontal_alignment = 1
@@ -186,17 +196,17 @@ theme_override_constants/separation = 20
 alignment = 1
 
 [node name="BotonAnterior" type="Button" parent="Layout/Paneles/PanelJugador1/Contenido/Flechas" unique_id=1628396726]
-theme = ExtResource("99_tema")
-theme_type_variation = &"Boton1"
 custom_minimum_size = Vector2(110, 70)
 layout_mode = 2
+theme = ExtResource("99_tema")
+theme_type_variation = &"Boton1"
 text = "<"
 
 [node name="BotonSiguiente" type="Button" parent="Layout/Paneles/PanelJugador1/Contenido/Flechas" unique_id=1298908390]
-theme = ExtResource("99_tema")
-theme_type_variation = &"Boton1"
 custom_minimum_size = Vector2(110, 70)
 layout_mode = 2
+theme = ExtResource("99_tema")
+theme_type_variation = &"Boton1"
 text = ">"
 
 [node name="CampoNick" type="LineEdit" parent="Layout/Paneles/PanelJugador1/Contenido" unique_id=564369596]
@@ -207,10 +217,10 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_nick")
 placeholder_text = "Escribe tu nick..."
 
 [node name="BotonListo" type="Button" parent="Layout/Paneles/PanelJugador1/Contenido" unique_id=367368950]
-theme = ExtResource("99_tema")
-theme_type_variation = &"Boton2"
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
+theme = ExtResource("99_tema")
+theme_type_variation = &"Boton2"
 theme_override_font_sizes/font_size = 34
 text = "Listo"
 metadata/sin_clic = true
@@ -228,10 +238,10 @@ theme_override_constants/separation = 20
 alignment = 1
 
 [node name="NombreJugador" type="Label" parent="Layout/Paneles/PanelJugador2/Contenido" unique_id=1176135866]
+layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("99_tema")
 theme_type_variation = &"EtiquetaBurbujaChica"
-size_flags_horizontal = 4
-layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "Jugador 2"
 horizontal_alignment = 1
@@ -266,26 +276,24 @@ stretch = true
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(924, 633)
+size = Vector2i(924, 439)
 render_target_update_mode = 4
 
 [node name="CamaraPreview" type="Camera3D" parent="Layout/Paneles/PanelJugador2/Contenido/Preview/ViewportPersonaje/SubViewport" unique_id=962733610]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 1.8, 4.5)
 fov = 50.0
 
-[node name="LuzPreview" type="DirectionalLight3D" parent="Layout/Paneles/PanelJugador2/Contenido/Preview/ViewportPersonaje/SubViewport"]
-rotation_degrees = Vector3(-45, -30, 0)
+[node name="LuzPreview" type="DirectionalLight3D" parent="Layout/Paneles/PanelJugador2/Contenido/Preview/ViewportPersonaje/SubViewport" unique_id=65339274]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
 light_energy = 1.2
 
-[node name="AmbientePreview" type="WorldEnvironment" parent="Layout/Paneles/PanelJugador2/Contenido/Preview/ViewportPersonaje/SubViewport"]
+[node name="AmbientePreview" type="WorldEnvironment" parent="Layout/Paneles/PanelJugador2/Contenido/Preview/ViewportPersonaje/SubViewport" unique_id=56811835]
 environment = SubResource("Environment_preview")
 
 [node name="ContenedorModelo" type="Node3D" parent="Layout/Paneles/PanelJugador2/Contenido/Preview/ViewportPersonaje/SubViewport" unique_id=442464772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
 [node name="NombrePersonaje" type="Label" parent="Layout/Paneles/PanelJugador2/Contenido/Preview" unique_id=1088134060]
-theme = ExtResource("99_tema")
-theme_type_variation = &"EtiquetaBurbujaChica"
 visible = false
 layout_mode = 1
 anchors_preset = 7
@@ -299,6 +307,8 @@ offset_right = 120.0
 offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("99_tema")
+theme_type_variation = &"EtiquetaBurbujaChica"
 theme_override_font_sizes/font_size = 40
 text = "Azul"
 horizontal_alignment = 1
@@ -310,17 +320,17 @@ theme_override_constants/separation = 20
 alignment = 1
 
 [node name="BotonAnterior" type="Button" parent="Layout/Paneles/PanelJugador2/Contenido/Flechas" unique_id=957436164]
-theme = ExtResource("99_tema")
-theme_type_variation = &"Boton1"
 custom_minimum_size = Vector2(110, 70)
 layout_mode = 2
+theme = ExtResource("99_tema")
+theme_type_variation = &"Boton1"
 text = "<"
 
 [node name="BotonSiguiente" type="Button" parent="Layout/Paneles/PanelJugador2/Contenido/Flechas" unique_id=134674888]
-theme = ExtResource("99_tema")
-theme_type_variation = &"Boton1"
 custom_minimum_size = Vector2(110, 70)
 layout_mode = 2
+theme = ExtResource("99_tema")
+theme_type_variation = &"Boton1"
 text = ">"
 
 [node name="CampoNick" type="LineEdit" parent="Layout/Paneles/PanelJugador2/Contenido" unique_id=1420564861]
@@ -331,22 +341,31 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_nick")
 placeholder_text = "Escribe tu nick..."
 
 [node name="BotonListo" type="Button" parent="Layout/Paneles/PanelJugador2/Contenido" unique_id=2054697713]
-theme = ExtResource("99_tema")
-theme_type_variation = &"Boton2"
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
+theme = ExtResource("99_tema")
+theme_type_variation = &"Boton2"
 theme_override_font_sizes/font_size = 34
 text = "Listo"
 metadata/sin_clic = true
 
 [node name="BotonVolver" type="Button" parent="." unique_id=1799701482]
-theme = ExtResource("99_tema")
-theme_type_variation = &"Boton1"
 custom_minimum_size = Vector2(220, 64)
 layout_mode = 1
 offset_left = 40.0
 offset_top = 40.0
 offset_right = 260.0
 offset_bottom = 104.0
+theme = ExtResource("99_tema")
+theme_type_variation = &"Boton1"
 theme_override_font_sizes/font_size = 28
 text = "Volver"
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1994897358]
+layout_mode = 0
+offset_left = 1245.0
+offset_top = 494.0
+offset_right = 1674.0
+offset_bottom = 858.0
+texture = ExtResource("6_hdwqt")
+expand_mode = 1
