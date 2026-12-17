@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interfaz/hud/moneda_sucre.gd" id="1_moneda"]
+[ext_resource type="PackedScene" path="res://recursos/modelos/sucre/sucre_100.blend" id="2_sucre"]
+
+[sub_resource type="Environment" id="ambiente_moneda"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.9
+
+[node name="MonedaSucre" type="SubViewportContainer"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+stretch = true
+mouse_filter = 2
+script = ExtResource("1_moneda")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(128, 128)
+render_target_update_mode = 4
+
+[node name="Camara" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2)
+fov = 45.0
+
+[node name="Luz" type="DirectionalLight3D" parent="SubViewport"]
+transform = Transform3D(0.7933534, 0.3309361, -0.5144957, 0, 0.8408964, 0.5411961, 0.6087614, -0.4315388, 0.6681786, 0, 0, 0)
+light_energy = 1.4
+
+[node name="Ambiente" type="WorldEnvironment" parent="SubViewport"]
+environment = SubResource("ambiente_moneda")
+
+[node name="ContenedorMoneda" type="Node3D" parent="SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.606, 0)
+
+[node name="sucre_100" parent="SubViewport/ContenedorMoneda" instance=ExtResource("2_sucre")]

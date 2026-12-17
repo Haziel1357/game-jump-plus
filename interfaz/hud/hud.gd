@@ -7,6 +7,7 @@ signal cambio_sucre_respondido(acepta: bool)
 
 @onready var _paneles: Dictionary = {1: $VidaJugador1, 2: $VidaJugador2}
 @onready var _cartel_sucre: Label = $CartelSucre
+@onready var _moneda_cartel: SubViewportContainer = $MonedaSucreCartel
 @onready var _panel_cambio_sucre: PanelContainer = $CambioSucre
 @onready var _pregunta_cambio: Label = $CambioSucre/Contenido/Pregunta
 @onready var _boton_cambiar: Button = $CambioSucre/Contenido/Botones/BotonCambiar
@@ -41,7 +42,8 @@ func _refrescar_casillas(jugador: int) -> void:
 
 # Ejemplo: "Sucres: 2"
 func _refrescar_sucres(jugador: int) -> void:
-	_paneles[jugador].get_node("Sucres").text = "Sucres: %d" % EstadoJuego.sucres_de(jugador)
+	var total: int = EstadoJuego.sucres_de(jugador)
+	_paneles[jugador].get_node("Sucres").text = "Sucres: %d" % total
 
 
 ## Muestra durante un momento cuántos sucres ganó un jugador.
@@ -58,9 +60,11 @@ func mostrar_cartel_sucre(jugador: int, cantidad: int, retardo: float = 0.0) -> 
 		return
 	_cartel_sucre.text = texto
 	_cartel_sucre.visible = true
+	_moneda_cartel.visible = true
 	await get_tree().create_timer(1.6).timeout
 	if id_actual == _cartel_sucre_id:
 		_cartel_sucre.visible = false
+		_moneda_cartel.visible = false
 
 
 ## Ofrece cambiar sucres por un corazón antes de la pregunta.

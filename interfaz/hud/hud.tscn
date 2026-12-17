@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://recursos/ui/hud/hud_jugador_1.png" id="hud1"]
 [ext_resource type="Texture2D" path="res://recursos/ui/hud/hud_jugador_2.png" id="hud2"]
 [ext_resource type="Theme" path="res://recursos/ui/tema_juego.tres" id="tema"]
+[ext_resource type="PackedScene" path="res://interfaz/hud/moneda_sucre.tscn" id="moneda_sucre"]
 
 [sub_resource type="StyleBoxFlat" id="disco"]
 bg_color = Color(1, 1, 1, 1)
@@ -95,7 +96,7 @@ theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 21
 text = "Casillas 0/6"
-horizontal_alignment = 1
+horizontal_alignment = 0
 vertical_alignment = 1
 text_overrun_behavior = 3
 clip_text = true
@@ -112,11 +113,19 @@ theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 21
 text = "Sucres: 0"
-horizontal_alignment = 1
+horizontal_alignment = 0
 vertical_alignment = 1
 text_overrun_behavior = 3
 clip_text = true
 mouse_filter = 2
+
+[node name="MonedaSucreJugador1" parent="VidaJugador1" instance=ExtResource("moneda_sucre")]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 315.0
+offset_top = 94.0
+offset_right = 363.0
+offset_bottom = 142.0
 
 
 [node name="VidaJugador2" type="Control" parent="."]
@@ -203,7 +212,7 @@ theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 19
 text = "Casillas 0/6"
-horizontal_alignment = 1
+horizontal_alignment = 0
 vertical_alignment = 1
 text_overrun_behavior = 3
 clip_text = true
@@ -220,11 +229,19 @@ theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 19
 text = "Sucres: 0"
-horizontal_alignment = 1
+horizontal_alignment = 0
 vertical_alignment = 1
 text_overrun_behavior = 3
 clip_text = true
 mouse_filter = 2
+
+[node name="MonedaSucreJugador2" parent="VidaJugador2" instance=ExtResource("moneda_sucre")]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 168.0
+offset_top = 94.0
+offset_right = 216.0
+offset_bottom = 142.0
 
 [node name="CartelSucre" type="Label" parent="."]
 visible = false
@@ -246,6 +263,17 @@ text = "¡Jugador 1 gana 1 SUCRE!"
 horizontal_alignment = 1
 vertical_alignment = 1
 mouse_filter = 2
+
+[node name="MonedaSucreCartel" parent="." instance=ExtResource("moneda_sucre")]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.0
+offset_top = 104.0
+offset_right = 56.0
+offset_bottom = 216.0
+grow_horizontal = 2
 
 [node name="CambioSucre" type="PanelContainer" parent="."]
 visible = false
