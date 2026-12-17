@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://ba0tjdqnfix6t"]
 
 [ext_resource type="Script" uid="uid://b8ko1wd3jcvhj" path="res://interfaz/hud/hud.gd" id="1_hud01"]
-[ext_resource type="Texture2D" path="res://recursos/ui/hud/hud_jugador_1.png" id="hud1"]
-[ext_resource type="Texture2D" path="res://recursos/ui/hud/hud_jugador_2.png" id="hud2"]
-[ext_resource type="Theme" path="res://recursos/ui/tema_juego.tres" id="tema"]
+[ext_resource type="Texture2D" uid="uid://bcluhvycvhkn8" path="res://recursos/ui/hud/hud_jugador_1.png" id="hud1"]
+[ext_resource type="Texture2D" uid="uid://bqd7xyo5b4fql" path="res://recursos/ui/hud/hud_jugador_2.png" id="hud2"]
 [ext_resource type="PackedScene" path="res://interfaz/hud/moneda_sucre.tscn" id="moneda_sucre"]
+[ext_resource type="Theme" uid="uid://cod5ws21hnqvm" path="res://recursos/ui/tema_juego.tres" id="tema"]
+[ext_resource type="Texture2D" uid="uid://eywrq8s5mdgx" path="res://recursos/tienda/Tienda_Fondo.png" id="tienda_fondo"]
+[ext_resource type="Texture2D" uid="uid://drydce8exf5er" path="res://recursos/tienda/Precio_500.png" id="tienda_precio_50"]
+[ext_resource type="Texture2D" uid="uid://dr3btjcx3pl3u" path="res://recursos/tienda/Precio_100.png" id="tienda_precio_100"]
+[ext_resource type="Texture2D" uid="uid://dmj4iyxscrt2k" path="res://recursos/tienda/Corazonx1.png" id="tienda_x1"]
+[ext_resource type="Texture2D" uid="uid://r735i8pdc8ja" path="res://recursos/tienda/Corazonx2.png" id="tienda_x2"]
 
 [sub_resource type="StyleBoxFlat" id="disco"]
 bg_color = Color(1, 1, 1, 1)
@@ -13,49 +18,53 @@ corner_radius_top_right = 100
 corner_radius_bottom_right = 100
 corner_radius_bottom_left = 100
 
-[node name="Hud" type="CanvasLayer"]
+[sub_resource type="StyleBoxEmpty" id="boton_tienda"]
+
+[node name="Hud" type="CanvasLayer" unique_id=795956374]
 script = ExtResource("1_hud01")
 
-[node name="VidaJugador1" type="Control" parent="."]
+[node name="VidaJugador1" type="Control" parent="." unique_id=1375993992]
+layout_mode = 3
+anchors_preset = 0
 offset_left = 24.0
 offset_top = 16.0
 offset_right = 464.0
 offset_bottom = 217.0
 
-[node name="Disco" type="Panel" parent="VidaJugador1"]
+[node name="Disco" type="Panel" parent="VidaJugador1" unique_id=91337124]
 layout_mode = 0
 offset_left = 13.4
 offset_top = 4.1
 offset_right = 199.4
 offset_bottom = 190.1
-theme_override_styles/panel = SubResource("disco")
 mouse_filter = 2
+theme_override_styles/panel = SubResource("disco")
 
-[node name="Marco" type="TextureRect" parent="VidaJugador1"]
+[node name="Marco" type="TextureRect" parent="VidaJugador1" unique_id=1710262986]
+texture_filter = 4
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_filter = 4
+mouse_filter = 2
 texture = ExtResource("hud1")
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
 
-[node name="Icono" type="TextureRect" parent="VidaJugador1"]
+[node name="Icono" type="TextureRect" parent="VidaJugador1" unique_id=158553964]
+texture_filter = 4
 layout_mode = 0
 offset_left = 28.4
 offset_top = 19.1
 offset_right = 184.4
 offset_bottom = 175.1
-texture_filter = 4
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
 
-[node name="Vidas" type="Label" parent="VidaJugador1"]
+[node name="Vidas" type="Label" parent="VidaJugador1" unique_id=1951651603]
 layout_mode = 0
 offset_left = 309.2
 offset_top = 40.2
@@ -66,9 +75,8 @@ theme_override_font_sizes/font_size = 58
 text = "3"
 horizontal_alignment = 1
 vertical_alignment = 1
-mouse_filter = 2
 
-[node name="Nombre" type="Label" parent="VidaJugador1"]
+[node name="Nombre" type="Label" parent="VidaJugador1" unique_id=215225237]
 layout_mode = 0
 offset_left = 212.0
 offset_top = 4.0
@@ -79,13 +87,11 @@ theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 24
 text = "Jugador 1"
-horizontal_alignment = 0
 vertical_alignment = 1
-text_overrun_behavior = 3
 clip_text = true
-mouse_filter = 2
+text_overrun_behavior = 3
 
-[node name="Casillas" type="Label" parent="VidaJugador1"]
+[node name="Casillas" type="Label" parent="VidaJugador1" unique_id=857716040]
 layout_mode = 0
 offset_left = 218.0
 offset_top = 143.0
@@ -96,13 +102,11 @@ theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 21
 text = "Casillas 0/6"
-horizontal_alignment = 0
 vertical_alignment = 1
-text_overrun_behavior = 3
 clip_text = true
-mouse_filter = 2
+text_overrun_behavior = 3
 
-[node name="Sucres" type="Label" parent="VidaJugador1"]
+[node name="Sucres" type="Label" parent="VidaJugador1" unique_id=1669589227]
 layout_mode = 0
 offset_left = 218.0
 offset_top = 112.0
@@ -113,22 +117,20 @@ theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 21
 text = "Sucres: 0"
-horizontal_alignment = 0
 vertical_alignment = 1
-text_overrun_behavior = 3
 clip_text = true
-mouse_filter = 2
+text_overrun_behavior = 3
 
-[node name="MonedaSucreJugador1" parent="VidaJugador1" instance=ExtResource("moneda_sucre")]
+[node name="MonedaSucreJugador1" parent="VidaJugador1" unique_id=2050252298 instance=ExtResource("moneda_sucre")]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 0
-offset_left = 315.0
-offset_top = 94.0
-offset_right = 363.0
-offset_bottom = 142.0
+offset_left = 340.0
+offset_top = 105.0
+offset_right = 388.0
+offset_bottom = 153.0
 
-
-[node name="VidaJugador2" type="Control" parent="."]
+[node name="VidaJugador2" type="Control" parent="." unique_id=1907782159]
+layout_mode = 3
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -138,40 +140,40 @@ offset_right = -24.0
 offset_bottom = 217.0
 grow_horizontal = 0
 
-[node name="Disco" type="Panel" parent="VidaJugador2"]
+[node name="Disco" type="Panel" parent="VidaJugador2" unique_id=1228889079]
 layout_mode = 0
 offset_left = 240.5
 offset_top = 5.2
 offset_right = 426.5
 offset_bottom = 191.2
-theme_override_styles/panel = SubResource("disco")
 mouse_filter = 2
+theme_override_styles/panel = SubResource("disco")
 
-[node name="Marco" type="TextureRect" parent="VidaJugador2"]
+[node name="Marco" type="TextureRect" parent="VidaJugador2" unique_id=642889405]
+texture_filter = 4
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_filter = 4
+mouse_filter = 2
 texture = ExtResource("hud2")
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
 
-[node name="Icono" type="TextureRect" parent="VidaJugador2"]
+[node name="Icono" type="TextureRect" parent="VidaJugador2" unique_id=648560631]
+texture_filter = 4
 layout_mode = 0
 offset_left = 255.5
 offset_top = 20.2
 offset_right = 411.5
 offset_bottom = 176.2
-texture_filter = 4
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
 
-[node name="Vidas" type="Label" parent="VidaJugador2"]
+[node name="Vidas" type="Label" parent="VidaJugador2" unique_id=1708065367]
 layout_mode = 0
 offset_left = 154.8
 offset_top = 29.8
@@ -182,9 +184,8 @@ theme_override_font_sizes/font_size = 58
 text = "3"
 horizontal_alignment = 1
 vertical_alignment = 1
-mouse_filter = 2
 
-[node name="Nombre" type="Label" parent="VidaJugador2"]
+[node name="Nombre" type="Label" parent="VidaJugador2" unique_id=980327954]
 layout_mode = 0
 offset_left = 34.0
 offset_top = 2.0
@@ -195,13 +196,11 @@ theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 21
 text = "Jugador 2"
-horizontal_alignment = 0
 vertical_alignment = 1
-text_overrun_behavior = 3
 clip_text = true
-mouse_filter = 2
+text_overrun_behavior = 3
 
-[node name="Casillas" type="Label" parent="VidaJugador2"]
+[node name="Casillas" type="Label" parent="VidaJugador2" unique_id=1839824196]
 layout_mode = 0
 offset_left = 78.0
 offset_top = 146.0
@@ -212,13 +211,11 @@ theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 19
 text = "Casillas 0/6"
-horizontal_alignment = 0
 vertical_alignment = 1
-text_overrun_behavior = 3
 clip_text = true
-mouse_filter = 2
+text_overrun_behavior = 3
 
-[node name="Sucres" type="Label" parent="VidaJugador2"]
+[node name="Sucres" type="Label" parent="VidaJugador2" unique_id=35808997]
 layout_mode = 0
 offset_left = 78.0
 offset_top = 108.0
@@ -228,22 +225,20 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 19
-text = "Sucres: 0"
-horizontal_alignment = 0
+text = "Sucres: 300"
 vertical_alignment = 1
-text_overrun_behavior = 3
 clip_text = true
-mouse_filter = 2
+text_overrun_behavior = 3
 
-[node name="MonedaSucreJugador2" parent="VidaJugador2" instance=ExtResource("moneda_sucre")]
+[node name="MonedaSucreJugador2" parent="VidaJugador2" unique_id=731979905 instance=ExtResource("moneda_sucre")]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 0
-offset_left = 168.0
-offset_top = 94.0
-offset_right = 216.0
-offset_bottom = 142.0
+offset_left = 178.0
+offset_top = 100.0
+offset_right = 226.0
+offset_bottom = 148.0
 
-[node name="CartelSucre" type="Label" parent="."]
+[node name="CartelSucre" type="Label" parent="." unique_id=353493903]
 visible = false
 anchors_preset = 5
 anchor_left = 0.5
@@ -262,10 +257,10 @@ theme_override_font_sizes/font_size = 44
 text = "¡Jugador 1 gana 1 SUCRE!"
 horizontal_alignment = 1
 vertical_alignment = 1
-mouse_filter = 2
 
-[node name="MonedaSucreCartel" parent="." instance=ExtResource("moneda_sucre")]
+[node name="MonedaSucreCartel" parent="." unique_id=1356649248 instance=ExtResource("moneda_sucre")]
 visible = false
+layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -275,7 +270,7 @@ offset_right = 56.0
 offset_bottom = 216.0
 grow_horizontal = 2
 
-[node name="CambioSucre" type="PanelContainer" parent="."]
+[node name="CambioSucre" type="PanelContainer" parent="." unique_id=1939101224]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -289,43 +284,172 @@ grow_vertical = 2
 theme = ExtResource("tema")
 theme_type_variation = &"PanelBurbuja"
 
-[node name="Contenido" type="VBoxContainer" parent="CambioSucre"]
+[node name="Contenido" type="VBoxContainer" parent="CambioSucre" unique_id=812600734]
 layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="Pregunta" type="Label" parent="CambioSucre/Contenido"]
-theme = ExtResource("tema")
-theme_type_variation = &"TextoOscuro"
+[node name="Pregunta" type="Label" parent="CambioSucre/Contenido" unique_id=454117]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 60)
+theme = ExtResource("tema")
+theme_type_variation = &"TextoOscuro"
 theme_override_font_sizes/font_size = 34
 text = "Tienes un sucre. ¿Quieres cambiarlo por un corazón?"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
-mouse_filter = 2
 
-[node name="Botones" type="HBoxContainer" parent="CambioSucre/Contenido"]
+[node name="Botones" type="HBoxContainer" parent="CambioSucre/Contenido" unique_id=1507617538]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="BotonCambiar" type="Button" parent="CambioSucre/Contenido/Botones"]
-theme = ExtResource("tema")
-theme_type_variation = &"Boton3"
+[node name="BotonCambiar" type="Button" parent="CambioSucre/Contenido/Botones" unique_id=1050154229]
 custom_minimum_size = Vector2(280, 74)
 layout_mode = 2
+theme = ExtResource("tema")
+theme_type_variation = &"Boton3"
 text = "Sí, cambiar"
 metadata/sin_clic = true
 
-[node name="BotonNo" type="Button" parent="CambioSucre/Contenido/Botones"]
-theme = ExtResource("tema")
-theme_type_variation = &"Boton1"
+[node name="BotonNo" type="Button" parent="CambioSucre/Contenido/Botones" unique_id=1276135639]
 custom_minimum_size = Vector2(180, 74)
 layout_mode = 2
+theme = ExtResource("tema")
+theme_type_variation = &"Boton1"
 text = "No"
 metadata/sin_clic = true
 
+[node name="TiendaSucre" type="Control" parent="." unique_id=624132407]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fondo" type="TextureRect" parent="TiendaSucre" unique_id=737959084]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("tienda_fondo")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Saldo" type="Label" parent="TiendaSucre" unique_id=1129482154]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 60.0
+offset_right = 240.0
+offset_bottom = 140.0
+grow_horizontal = 2
+theme = ExtResource("tema")
+theme_type_variation = &"EtiquetaBurbuja"
+theme_override_font_sizes/font_size = 48
+text = "Sucres: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FrascoCorazon1" type="TextureRect" parent="TiendaSucre" unique_id=930950751]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 3.0
+offset_right = -8.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("tienda_x1")
+
+[node name="PrecioCorazon1" type="TextureRect" parent="TiendaSucre" unique_id=2038405075]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("tienda_precio_50")
+stretch_mode = 6
+
+[node name="BotonCorazon1" type="Button" parent="TiendaSucre" unique_id=704913808]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3182
+anchor_top = 0.6056
+anchor_right = 0.4484
+anchor_bottom = 0.8833
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("boton_tienda")
+theme_override_styles/pressed = SubResource("boton_tienda")
+theme_override_styles/hover = SubResource("boton_tienda")
+theme_override_styles/focus = SubResource("boton_tienda")
+
+[node name="FrascoCorazon2" type="TextureRect" parent="TiendaSucre" unique_id=1120984126]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_right = -6.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("tienda_x2")
+
+[node name="PrecioCorazon2" type="TextureRect" parent="TiendaSucre" unique_id=2059119376]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("tienda_precio_100")
+stretch_mode = 6
+
+[node name="BotonCorazon2" type="Button" parent="TiendaSucre" unique_id=1953127999]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5302
+anchor_top = 0.6157
+anchor_right = 0.6604
+anchor_bottom = 0.8685
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("boton_tienda")
+theme_override_styles/pressed = SubResource("boton_tienda")
+theme_override_styles/hover = SubResource("boton_tienda")
+theme_override_styles/focus = SubResource("boton_tienda")
+
+[node name="BotonCerrar" type="Button" parent="TiendaSucre" unique_id=1262803083]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -110.0
+offset_right = 150.0
+offset_bottom = -30.0
+grow_horizontal = 2
+theme = ExtResource("tema")
+theme_type_variation = &"Boton1"
+text = "No, gracias"
+metadata/sin_clic = true

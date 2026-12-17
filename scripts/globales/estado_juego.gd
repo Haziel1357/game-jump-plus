@@ -14,6 +14,8 @@ const VIDAS_INICIALES := 3
 const VIDAS_MAXIMAS := 99
 # Casillas por defecto para ganar si el nivel no dice otra cosa.
 const CASILLAS_PARA_GANAR := 6
+# Valor de una moneda sucre. La tienda cobra 50 por 1 corazón y 100 por 2.
+const VALOR_SUCRE := 100
 
 var personajes: Array = []
 
@@ -24,8 +26,11 @@ var casillas_recorridas: Dictionary[int, int] = {1: 0, 2: 0}
 # distinto, así que el nivel lo fija con fijar_meta() al empezar.
 var casillas_meta: Dictionary[int, int] = {1: CASILLAS_PARA_GANAR, 2: CASILLAS_PARA_GANAR}
 
-# Sucres que lleva cada jugador. La llave es el número de jugador.
+# Monedas sucre que lleva cada jugador. La llave es el número de jugador.
 var sucres: Dictionary[int, int] = {1: 0, 2: 0}
+
+# Cantidad real de sucres: cada moneda vale VALOR_SUCRE (100).
+var valor_sucres: Dictionary[int, int] = {1: 0, 2: 0}
 
 # Respuestas correctas acumuladas por cada jugador (sirven para ganar sucres).
 var aciertos: Dictionary[int, int] = {1: 0, 2: 0}
@@ -190,24 +195,41 @@ func reiniciar_casillas() -> void:
 		casillas_cambiadas.emit(jugador, 0)
 
 
-# Suma sucres al jugador indicado (por ejemplo: EstadoJuego.ganar_sucres(1, 1)).
+# Suma monedas sucre al jugador indicado y su valor real (100 por moneda).
 func ganar_sucres(jugador: int, cantidad: int = 1) -> void:
 	sucres[jugador] += cantidad
-	sucres_cambiados.emit(jugador, sucres[jugador])
+	valor_sucres[jugador] += cantidad * VALOR_SUCRE
+	sucres_cambiados.emit(jugador, valor_sucres[jugador])
 
 
-# Quita sucres al jugador indicado. Devuelve false si no tiene suficientes.
+# Quita monedas sucre al jugador indicado. Devuelve false si no tiene suficientes.
 func gastar_sucres(jugador: int, cantidad: int = 1) -> bool:
 	if sucres[jugador] < cantidad:
 		return false
 	sucres[jugador] -= cantidad
-	sucres_cambiados.emit(jugador, sucres[jugador])
+	valor_sucres[jugador] = maxi(0, valor_sucres[jugador] - cantidad * VALOR_SUCRE)
+	sucres_cambiados.emit(jugador, valor_sucres[jugador])
 	return true
 
 
-# Devuelve cuántos sucres lleva el jugador.
+# Quita una cantidad real de sucres (50 o 100) y recalcula las monedas enteras.
+func gastar_valor_sucres(jugador: int, cantidad: int) -> bool:
+	if valor_sucres[jugador] < cantidad:
+		return false
+	valor_sucres[jugador] -= cantidad
+	sucres[jugador] = valor_sucres[jugador] / VALOR_SUCRE
+	sucres_cambiados.emit(jugador, valor_sucres[jugador])
+	return true
+
+
+# Devuelve cuántas monedas sucre lleva el jugador.
 func sucres_de(jugador: int) -> int:
 	return sucres[jugador]
+
+
+# Devuelve la cantidad real de sucres del jugador (por ejemplo, 100 por moneda).
+func valor_sucres_de(jugador: int) -> int:
+	return valor_sucres[jugador]
 
 
 # Suma una respuesta correcta al jugador y devuelve su total acumulado.
@@ -226,4 +248,5 @@ func reiniciar_aciertos() -> void:
 func reiniciar_sucres() -> void:
 	for jugador in sucres:
 		sucres[jugador] = 0
+		valor_sucres[jugador] = 0
 		sucres_cambiados.emit(jugador, 0)

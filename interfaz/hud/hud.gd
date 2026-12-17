@@ -4,6 +4,7 @@ extends CanvasLayer
 # muestra el retrato del personaje elegido, el número de vidas, el nombre y las casillas.
 
 signal cambio_sucre_respondido(acepta: bool)
+signal tienda_respondida(opcion: int)
 
 @onready var _paneles: Dictionary = {1: $VidaJugador1, 2: $VidaJugador2}
 @onready var _cartel_sucre: Label = $CartelSucre
@@ -12,6 +13,11 @@ signal cambio_sucre_respondido(acepta: bool)
 @onready var _pregunta_cambio: Label = $CambioSucre/Contenido/Pregunta
 @onready var _boton_cambiar: Button = $CambioSucre/Contenido/Botones/BotonCambiar
 @onready var _boton_no: Button = $CambioSucre/Contenido/Botones/BotonNo
+@onready var _tienda: Control = $TiendaSucre
+@onready var _saldo_tienda: Label = $TiendaSucre/Saldo
+@onready var _boton_corazon_1: Button = $TiendaSucre/BotonCorazon1
+@onready var _boton_corazon_2: Button = $TiendaSucre/BotonCorazon2
+@onready var _boton_cerrar_tienda: Button = $TiendaSucre/BotonCerrar
 
 var _cartel_sucre_id: int = 0
 
@@ -22,6 +28,9 @@ func _ready() -> void:
 	EstadoJuego.sucres_cambiados.connect(_on_sucres_cambiados)
 	_boton_cambiar.pressed.connect(_responder_cambio.bind(true))
 	_boton_no.pressed.connect(_responder_cambio.bind(false))
+	_boton_corazon_1.pressed.connect(_responder_tienda.bind(1))
+	_boton_corazon_2.pressed.connect(_responder_tienda.bind(2))
+	_boton_cerrar_tienda.pressed.connect(_responder_tienda.bind(0))
 	for jugador in _paneles:
 		_poner_icono(jugador)
 		_refrescar_jugador(jugador)
@@ -40,9 +49,9 @@ func _refrescar_casillas(jugador: int) -> void:
 	_paneles[jugador].get_node("Casillas").text = "Casillas %d/%d" % [EstadoJuego.obtener_casillas(jugador), EstadoJuego.meta_de(jugador)]
 
 
-# Ejemplo: "Sucres: 2"
+# Muestra la cantidad real de sucres (100 por moneda).
 func _refrescar_sucres(jugador: int) -> void:
-	var total: int = EstadoJuego.sucres_de(jugador)
+	var total: int = EstadoJuego.valor_sucres_de(jugador)
 	_paneles[jugador].get_node("Sucres").text = "Sucres: %d" % total
 
 
@@ -82,6 +91,26 @@ func preguntar_cambio_sucre(costo: int) -> void:
 func _responder_cambio(acepta: bool) -> void:
 	_panel_cambio_sucre.visible = false
 	cambio_sucre_respondido.emit(acepta)
+
+
+## Muestra la tienda con el saldo real del jugador.
+func mostrar_tienda(saldo: int) -> void:
+	_saldo_tienda.text = "Sucres: %d" % saldo
+	_boton_corazon_1.disabled = saldo < 50
+	_boton_corazon_2.disabled = saldo < 100
+	_tienda.visible = true
+	if not _boton_corazon_2.disabled:
+		_boton_corazon_2.grab_focus.call_deferred()
+	elif not _boton_corazon_1.disabled:
+		_boton_corazon_1.grab_focus.call_deferred()
+	else:
+		_boton_cerrar_tienda.grab_focus.call_deferred()
+
+
+## Devuelve la opción elegida: 0=cerrar, 1=un corazón, 2=dos corazones.
+func _responder_tienda(opcion: int) -> void:
+	_tienda.visible = false
+	tienda_respondida.emit(opcion)
 
 
 # El retrato es el icono de vidas del personaje que eligió el jugador (personajes.json).

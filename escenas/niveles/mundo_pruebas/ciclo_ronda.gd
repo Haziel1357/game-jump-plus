@@ -13,6 +13,8 @@ extends Node
 # Casilla visible donde se puede cambiar un sucre por un corazón: {casilla: costo}.
 # Se ofrece antes de la pregunta. Se amplía añadiendo entradas al diccionario.
 @export var costo_corazon_por_casilla: Dictionary = {5: 1}
+# Casillas visibles con tienda: se ofrece antes de la pregunta.
+@export var casillas_tienda: Array[int] = [5, 15, 25]
 # Espera antes de mostrar el cartel de sucre: el banner "CORRECTO" dura 1,5 s
 # y el cartel debe aparecer después, no encima.
 @export var retardo_cartel_sucre: float = 1.5
@@ -126,6 +128,15 @@ func _preguntar(jugador: int) -> void:
 	# La cámara se cambia al jugador que está respondiendo.
 	_poner_camara(jugador)
 	var casilla_visible: int = EstadoJuego.obtener_casillas(jugador) + 1
+
+	# Tienda: 1 corazón por 50 sucres o 2 por 100. Después sigue el diálogo antiguo.
+	if hud != null and casillas_tienda.has(casilla_visible):
+		hud.mostrar_tienda(EstadoJuego.valor_sucres_de(jugador))
+		var opcion: int = await hud.tienda_respondida
+		if opcion == 1 and EstadoJuego.gastar_valor_sucres(jugador, 50):
+			EstadoJuego.sumar_vida(jugador, 1)
+		elif opcion == 2 and EstadoJuego.gastar_valor_sucres(jugador, 100):
+			EstadoJuego.sumar_vida(jugador, 2)
 
 	# Antes de la pregunta, el jugador puede cambiar un sucre por un corazón.
 	if hud != null and costo_corazon_por_casilla.has(casilla_visible):
