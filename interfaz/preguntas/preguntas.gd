@@ -34,6 +34,8 @@ func _cargar_preguntas() -> void:
 		return
 	var datos: Dictionary = JSON.parse_string(archivo.get_as_text())
 	_preguntas = datos.get("preguntas", [])
+	# Se barajan para que cada partida empiece con una pregunta distinta.
+	_preguntas.shuffle()
 
 
 ## Muestra una pregunta para el jugador indicado. La pregunta aparece
@@ -49,7 +51,11 @@ func mostrar_pregunta(jugador: int) -> void:
 	var nombre_otro: String = EstadoJuego.nombre_de(otro_jugador)
 
 	var texto: String = str(_preguntas[_indice_siguiente])
-	_indice_siguiente = (_indice_siguiente + 1) % _preguntas.size()
+	_indice_siguiente += 1
+	# Al agotarlas todas, se vuelven a barajar (así no se repite ninguna antes de tiempo).
+	if _indice_siguiente >= _preguntas.size():
+		_indice_siguiente = 0
+		_preguntas.shuffle()
 
 	label_pregunta.text = texto.replace("{otro}", nombre_otro)
 	_colocar_segun_turno(jugador)

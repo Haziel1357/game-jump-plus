@@ -1,43 +1,59 @@
 {
 	"paginas": [
 		{
-			"titulo": "Bienvenida",
+			"titulo": "¡Bienvenidos a Galu Island!",
 			"cajas": [
 				"¡Prepárate para la aventura!",
-				"¡Pero cuidado con el agua! Empieza a subir y corres peligro.",
-				"Exploren la isla, recorran sus caminos y compitan por llegar a la cima"
+				"Explora las seis islas, consigue recompensas y compite por llegar primero a la meta.",
+				"¡Demuestra cuánto conoces a tus amigos!"
 			]
 		},
 		{
-			"titulo": "Historia",
+			"titulo": "Una tradición especial",
 			"cajas": [
-				"En una pequeña isla remota, se lleva a cabo una antigua tradición.",
-				"Lo importante es demostrar cuánto se conocen el uno al otro.",
-				"Cuando dos personas quieren saber si se conocen realmente, ¡aceptarán este reto!"
+				"En un archipiélago remoto existe una tradición:",
+				"demostrar cuánto conoces realmente a tus compañeros.",
+				"¿Estás listo para aceptar el desafío?"
 			]
 		},
 		{
-			"titulo": "Dados",
+			"titulo": "¡A lanzar los dados!",
 			"cajas": [
-				"Cada inicio de ronda, ambos lanzarán el dado.",
-				"Tu suerte puede darte la ventaja, pero tus respuestas y decisiones son las que te mantendrán",
-				"¡Quien obtenga el número mayor empieza!"
+				"Lanza el dado",
+				"El resultado determinará cuántas casillas avanzarás.",
+				"¡Aprovecha cada movimiento!"
 			]
 		},
 		{
-			"titulo": "Preguntas",
+			"titulo": "¡Demuestra cuánto conoces!",
 			"cajas": [
-				"Responde preguntas sobre tu compañero. ¡Pero ojo! Tu rival será quien decida si tu respuesta es correcta o no.",
-				"¡Demuestra tus afinados conocimientos sobre tu compañero!",
-				"Si aciertas, avanzas una casilla. Si fallas, permanecerás en el mismo lugar."
+				"Responde preguntas sobre tu compañero.",
+				"¡Pero cuidado! Él decidirá si tu respuesta es correcta.",
+				"Si aciertas, avanzas; si fallas, permanecerás en tu casilla."
 			]
 		},
 		{
-			"titulo": "¡A jugar! Tu objetivo es llegar a la cima",
+			"titulo": "¡Explora las casillas!",
 			"cajas": [
-				"Si logras 3 respuestas correctas seguidas, ¡avanzarás dos casillas seguidas!",
-				"¡Pulsen Jugar cuando estén preparados!",
-				"Y cuida tus corazones, si los pierdes todos quedarás fuera de la partida. ¡Y no olvides que el agua te puede llevar!"
+				"Preguntas, sucres y tienda:",
+				"cada casilla puede darte una recompensa o una consecuencia.",
+				"¡Piensa bien tus respuestas!"
+			]
+		},
+		{
+			"titulo": "¡Administra tus corazones!",
+			"cajas": [
+				"Si te quedas sin ellos, no podrás lanzar hasta recuperarlos.",
+				"Tienes una segunda oportunidad ¡Aprovéchala!",
+				"¡Responde preguntas para conseguir más y continuar jugando!"
+			]
+		},
+		{
+			"titulo": "¡Que comience la aventura!",
+			"cajas": [
+				"¡Llega primero a la meta!",
+				"Administra tus recursos, aprovecha las recompensas y demuestra que conoces a tus amigos.",
+				"¡Pulsen Jugar y que comience la aventura!"
 			]
 		}
 	]

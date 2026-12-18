@@ -481,6 +481,10 @@ func _aplicar_efecto(jugador: int, color: String, correcto: bool) -> void:
 				await _avisar("%s: ¡ganas %d sucres!" % [nombre, sucres_naranja])
 				EstadoJuego.sumar_valor_sucres(jugador, sucres_naranja)
 				_lanzar_monedas(jugador)
+			elif EstadoJuego.valor_sucres[jugador] <= 0:
+				# Sin sucres que perder: el castigo pasa a ser un corazón.
+				await _avisar("%s: no tiene sucres, ¡pierde 1 corazón!" % nombre)
+				EstadoJuego.restar_vida(jugador)
 			else:
 				var perdidos: int = EstadoJuego.restar_valor_sucres(jugador, sucres_naranja)
 				await _avisar("%s: pierdes %d sucres" % [nombre, perdidos])
