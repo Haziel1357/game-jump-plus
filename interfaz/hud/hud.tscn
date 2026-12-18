@@ -400,3 +400,95 @@ theme = ExtResource("tema")
 theme_type_variation = &"Boton1"
 text = "No, gracias"
 metadata/sin_clic = true
+
+[node name="Dialogo" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sombra" type="ColorRect" parent="Dialogo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="Centro" type="CenterContainer" parent="Dialogo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marco" type="PanelContainer" parent="Dialogo/Centro"]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme = ExtResource("tema")
+theme_type_variation = &"PanelBurbuja"
+
+[node name="Contenido" type="VBoxContainer" parent="Dialogo/Centro/Marco"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Titulo" type="Label" parent="Dialogo/Centro/Marco/Contenido"]
+layout_mode = 2
+theme = ExtResource("tema")
+theme_type_variation = &"TextoOscuro"
+theme_override_font_sizes/font_size = 48
+text = "Título"
+horizontal_alignment = 1
+
+[node name="Texto" type="Label" parent="Dialogo/Centro/Marco/Contenido"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme = ExtResource("tema")
+theme_type_variation = &"TextoOscuro"
+theme_override_font_sizes/font_size = 32
+text = "Texto"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Botones" type="HBoxContainer" parent="Dialogo/Centro/Marco/Contenido"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 40
+
+[node name="BotonSi" type="Button" parent="Dialogo/Centro/Marco/Contenido/Botones"]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+theme = ExtResource("tema")
+theme_type_variation = &"Boton1"
+theme_override_font_sizes/font_size = 32
+text = "Sí"
+
+[node name="BotonNo" type="Button" parent="Dialogo/Centro/Marco/Contenido/Botones"]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+theme = ExtResource("tema")
+theme_type_variation = &"Boton3"
+theme_override_font_sizes/font_size = 32
+text = "No"
+
+[node name="Aviso" type="Label" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -480.0
+offset_top = 190.0
+offset_right = 480.0
+offset_bottom = 270.0
+grow_horizontal = 2
+theme = ExtResource("tema")
+theme_type_variation = &"EtiquetaBurbuja"
+theme_override_font_sizes/font_size = 40
+text = "Aviso"
+horizontal_alignment = 1
+vertical_alignment = 1

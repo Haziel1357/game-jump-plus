@@ -1,9 +1,9 @@
 class_name Dado
 extends CanvasLayer
 
-# Se emite al pulsar "Omitir" cuando hay un ganador (1 o 2).
-# En caso de empate no se emite: simplemente se repiten los dados.
-signal ronda_terminada(ganador: int)
+# Dado de turnos: en cada turno tira UN solo jugador y el número que saca es la
+# cantidad de casillas que avanzará si acierta la pregunta.
+# Uso desde quien coordina los turnos:  var numero: int = await dado.tirar(1)
 
 # Duración total de la animación y cada cuánto cambia la cara (en segundos).
 @export var duracion_animacion: float = 2.0
@@ -20,56 +20,83 @@ signal ronda_terminada(ganador: int)
 @onready var boton_lanzar_2: Button = $BotonLanzar2
 @onready var etiqueta_resultado: Label = $EtiquetaResultado
 @onready var ventana_resultado: Panel = $VentanaResultado
-@onready var boton_omitir: Button = $VentanaResultado/BotonOmitir
-
-# Guardan el número final que sacó cada jugador en la ronda actual.
-var resultado_1: int = 0
-var resultado_2: int = 0
-# Jugador que ganó los dados (0 = empate).
-var ganador: int = 0
+@onready var boton_continuar: Button = $VentanaResultado/BotonOmitir
 
 
 func _ready() -> void:
 	if caras.size() != 6:
 		push_error("Dado: asigna las 6 caras del dado en el Inspector (hay %d)." % caras.size())
-	boton_lanzar_1.pressed.connect(_lanzar_jugador_1)
-	boton_lanzar_2.pressed.connect(_lanzar_jugador_2)
-	boton_omitir.pressed.connect(_al_pulsar_omitir)
-	iniciar_ronda()
+	# El dado solo aparece cuando le toca tirar a alguien.
+	_ocultar_todo()
+	visible = false
 
 
-# Muestra el dado y lo deja listo para que el jugador 1 lance.
-# Lo llama quien coordina los turnos cuando hay que volver a tirar.
-func iniciar_ronda() -> void:
+## Le toca tirar al jugador indicado (1 o 2): muestra su botón, espera a que lo pulse,
+## anima el dado y devuelve el número (1 a 6). Hay que llamarla con 'await'.
+func tirar(jugador: int) -> int:
+	var numero: int = await _tirada(jugador, "¡Jugador %d sacó un %%d!" % jugador, 0)
+	_ocultar_todo()
+	visible = false
+	return numero
+
+
+## Segunda oportunidad: el jugador lanza el dado DOS veces seguidas y debe sacar el mismo
+## número. 'exito' ya viene decidido (así la probabilidad es exactamente la que se
+## configure): si es true las dos tiradas salen iguales, si no salen distintas.
+## Devuelve 'exito'. Hay que llamarla con 'await'.
+func intentar_pareja(jugador: int, exito: bool) -> bool:
+	var primero: int = await _tirada(jugador, "Primera tirada: ¡un %d!", 0)
+	# El segundo número se elige para que cumpla (o no) lo decidido.
+	var segundo: int = primero
+	if not exito:
+		segundo = (primero + randi_range(1, 5) - 1) % 6 + 1
+	var texto_final: String = "Segunda tirada: ¡un %d! "
+	texto_final += "¡Son iguales!" if exito else "No son iguales..."
+	await _tirada(jugador, texto_final, segundo)
+	_ocultar_todo()
+	visible = false
+	return exito
+
+
+# Una tirada completa: botón -> animación -> resultado -> "Continuar".
+# 'formato' lleva un %d donde va el número. Si 'numero_forzado' es 0 sale al azar.
+func _tirada(jugador: int, formato: String, numero_forzado: int) -> int:
+	_ocultar_todo()
 	visible = true
-	# Los dados aparecen cuando cada jugador lanza, no antes.
+
+	var boton: Button = boton_lanzar_1 if jugador == 1 else boton_lanzar_2
+	var dado: TextureRect = dado_1 if jugador == 1 else dado_2
+
+	boton.show()
+	await boton.pressed
+	boton.hide()
+
+	dado.show()
+	var numero: int = await _animar_dado(dado, numero_forzado)
+
+	# Se muestra el resultado y se espera a que el jugador pulse "Continuar".
+	etiqueta_resultado.text = formato % numero
+	boton_continuar.text = "Continuar"
+	etiqueta_resultado.show()
+	ventana_resultado.show()
+	await boton_continuar.pressed
+	return numero
+
+
+# Esconde todos los elementos del dado (cada turno se vuelven a mostrar los necesarios).
+func _ocultar_todo() -> void:
 	dado_1.hide()
 	dado_2.hide()
+	boton_lanzar_1.hide()
 	boton_lanzar_2.hide()
 	etiqueta_resultado.hide()
 	ventana_resultado.hide()
-	boton_lanzar_1.show()
-
-
-func _lanzar_jugador_1() -> void:
-	boton_lanzar_1.hide()
-	dado_1.show()
-	# 'await' espera a que termine la animación antes de seguir con la línea siguiente.
-	resultado_1 = await _animar_dado(dado_1)
-	# Cuando termina el jugador 1, aparece el botón del jugador 2.
-	boton_lanzar_2.show()
-
-
-func _lanzar_jugador_2() -> void:
-	boton_lanzar_2.hide()
-	dado_2.show()
-	resultado_2 = await _animar_dado(dado_2)
-	_mostrar_ganador()
 
 
 # Muestra caras al azar en el dado durante 'duracion_animacion' segundos
-# y devuelve el número final. Usa 'await', así que es una función que "espera".
-func _animar_dado(dado: TextureRect) -> int:
+# y devuelve el número final (el forzado, si se indicó). Usa 'await', así que es una
+# función que "espera".
+func _animar_dado(dado: TextureRect, numero_forzado: int = 0) -> int:
 	var tiempo: float = 0.0
 	Sonidos.iniciar_loop("lanzar_dado")
 	while tiempo < duracion_animacion:
@@ -78,7 +105,7 @@ func _animar_dado(dado: TextureRect) -> int:
 		await get_tree().create_timer(intervalo_numeros, false).timeout
 		tiempo += intervalo_numeros
 
-	var numero_final: int = randi_range(1, 6)
+	var numero_final: int = numero_forzado if numero_forzado > 0 else randi_range(1, 6)
 	_mostrar_cara(dado, numero_final)
 	# Termina de rodar: se corta el loop y suena el sonido del número final.
 	Sonidos.detener_loop("lanzar_dado")
@@ -91,38 +118,6 @@ func _animar_dado(dado: TextureRect) -> int:
 func _mostrar_cara(dado: TextureRect, numero: int) -> void:
 	if caras.size() == 6:
 		dado.texture = caras[numero - 1]
-
-
-# Compara los dos resultados, decide quién empieza y muestra la ventana.
-func _mostrar_ganador() -> void:
-	if resultado_1 > resultado_2:
-		ganador = 1
-		etiqueta_resultado.text = "¡Empieza el jugador 1!"
-	elif resultado_2 > resultado_1:
-		ganador = 2
-		etiqueta_resultado.text = "¡Empieza el jugador 2!"
-	else:
-		ganador = 0
-		etiqueta_resultado.text = "¡Empate! Se repite el dado"
-
-	# Si hay ganador suena su sonido (en un empate no suena nada).
-	if ganador != 0:
-		Sonidos.sfx("ganador_ronda")
-
-	# El botón dice qué pasará al pulsarlo: empezar la ronda o volver a lanzar.
-	boton_omitir.text = "Iniciar Ronda" if ganador != 0 else "Vuelvan a Lanzar"
-	etiqueta_resultado.show()
-	ventana_resultado.show()
-
-
-# Al pulsar "Omitir": si hubo ganador, se oculta el dado y se avisa a quien
-# coordina los turnos; si fue empate, se vuelve a tirar.
-func _al_pulsar_omitir() -> void:
-	if ganador == 0:
-		iniciar_ronda()
-		return
-	visible = false
-	ronda_terminada.emit(ganador)
 
 
 # Si se sale de la escena a mitad de una tirada (por ejemplo, al reiniciar desde la

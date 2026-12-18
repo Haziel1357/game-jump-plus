@@ -81,13 +81,10 @@ func _colocar_segun_turno(jugador: int) -> void:
 
 
 ## El resultado lo marcan los jugadores con los botones.
-## Si es incorrecto, se resta vida al jugador de turno.
+## Esta pantalla solo avisa el resultado: el premio o castigo (según el color de la
+## concha) lo aplica quien coordina los turnos (CicloRonda).
 func _marcarResultado(es_correcto: bool) -> void:
 	popup.visible = false
-
-	if not es_correcto:
-		EstadoJuego.restar_vida(_turno_jugador)
-
 	_mostrar_banner(es_correcto)
 	resultado_marcado.emit(es_correcto)
 

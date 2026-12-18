@@ -14,6 +14,20 @@ extends Node3D
 # Si está activo, el mapa también se ve dentro del editor para poder colocar cosas.
 # En el editor el mapa no se guarda en mundo.tscn (no tiene "dueño").
 @export var mostrar_en_editor: bool = true
+# Objetos que en Blender están OCULTOS (el ojito cerrado) pero que Godot importa igual:
+# maquetas blancas ("bloking"), conchas sin terminar, plantas y cristales de plantilla...
+# Se esconden al cargar el mapa. Los nombres van con "_" en vez de "." (Plane.094 -> Plane_094).
+# Si Haziel borra esos objetos del .blend, esta lista deja de hacer falta.
+@export var nodos_ocultos: PackedStringArray = PackedStringArray([
+	"Cuarzo", "Cuarzo_002", "Cuarzomorado_005", "Cube_031", "Cube_045", "Cube_046", "Cube_cell_005", "Cube_cell_272",
+	"Cube_cell_299", "Plane_001", "Plane_002", "Plane_003", "Plane_004", "Plane_005", "Plane_006", "Plane_007",
+	"Plane_008", "Plane_009", "Plane_010", "Plane_011", "Plane_012", "Plane_013", "Plane_014", "Plane_015",
+	"Plane_016", "Plane_017", "Plane_018", "Plane_019", "Plane_020", "Plane_021", "Plane_022", "Plane_023",
+	"Plane_024", "Plane_025", "Plane_026", "Plane_027", "Plane_028", "Plane_031", "Plane_037", "Plane_047",
+	"Plane_061", "Plane_073", "Plane_074", "Plane_076", "Plane_077", "Plane_119", "Plane_121", "isla_001",
+	# Plano de agua del propio .blend: ya tenemos el agua del juego (Agua) y se transparentaba debajo.
+	"agua",
+])
 
 
 func _ready() -> void:
@@ -35,4 +49,14 @@ func _cargar_mapa() -> void:
 	if escena == null:
 		push_warning("CargadorMapa: no se pudo abrir '%s'. ¿Terminó Godot de importarlo?" % ruta_mapa)
 		return
-	add_child(escena.instantiate())
+	var mapa: Node = escena.instantiate()
+	add_child(mapa)
+	_ocultar_sobrantes(mapa)
+
+
+# Esconde los objetos de 'nodos_ocultos' que existan dentro del mapa recién cargado.
+func _ocultar_sobrantes(mapa: Node) -> void:
+	for nombre in nodos_ocultos:
+		var nodo := mapa.find_child(nombre, true, false) as Node3D
+		if nodo != null:
+			nodo.visible = false

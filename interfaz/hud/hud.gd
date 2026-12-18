@@ -4,17 +4,26 @@ extends CanvasLayer
 # muestra el retrato del personaje elegido, el número de vidas, el nombre y las casillas.
 
 signal tienda_respondida(opcion: int)
+# Se emite al pulsar un botón del diálogo: true = el botón de la izquierda ("Sí").
+signal dialogo_respondido(acepta: bool)
 
 @onready var _paneles: Dictionary = {1: $VidaJugador1, 2: $VidaJugador2}
 @onready var _cartel_sucre: Label = $CartelSucre
 @onready var _moneda_cartel: SubViewportContainer = $MonedaSucreCartel
+@onready var _aviso: Label = $Aviso
 @onready var _tienda: Control = $TiendaSucre
 @onready var _saldo_tienda: Label = $TiendaSucre/Saldo
 @onready var _boton_corazon_1: Button = $TiendaSucre/BotonCorazon1
 @onready var _boton_corazon_2: Button = $TiendaSucre/BotonCorazon2
 @onready var _boton_cerrar_tienda: Button = $TiendaSucre/BotonCerrar
+@onready var _dialogo: Control = $Dialogo
+@onready var _dialogo_titulo: Label = $Dialogo/Centro/Marco/Contenido/Titulo
+@onready var _dialogo_texto: Label = $Dialogo/Centro/Marco/Contenido/Texto
+@onready var _dialogo_boton_si: Button = $Dialogo/Centro/Marco/Contenido/Botones/BotonSi
+@onready var _dialogo_boton_no: Button = $Dialogo/Centro/Marco/Contenido/Botones/BotonNo
 
 var _cartel_sucre_id: int = 0
+var _aviso_id: int = 0
 
 
 func _ready() -> void:
@@ -24,6 +33,8 @@ func _ready() -> void:
 	_boton_corazon_1.pressed.connect(_responder_tienda.bind(1))
 	_boton_corazon_2.pressed.connect(_responder_tienda.bind(2))
 	_boton_cerrar_tienda.pressed.connect(_responder_tienda.bind(0))
+	_dialogo_boton_si.pressed.connect(_responder_dialogo.bind(true))
+	_dialogo_boton_no.pressed.connect(_responder_dialogo.bind(false))
 	for jugador in _paneles:
 		_poner_icono(jugador)
 		_refrescar_jugador(jugador)
@@ -88,6 +99,38 @@ func mostrar_tienda(saldo: int) -> void:
 func _responder_tienda(opcion: int) -> void:
 	_tienda.visible = false
 	tienda_respondida.emit(opcion)
+
+
+## Muestra un aviso corto en pantalla (por ejemplo, el efecto de una concha) y espera
+## 'segundos' antes de ocultarlo. Se usa con: await hud.mostrar_aviso("texto")
+func mostrar_aviso(texto: String, segundos: float = 2.0) -> void:
+	_aviso_id += 1
+	var id_actual: int = _aviso_id
+	_aviso.text = texto
+	_aviso.visible = true
+	await get_tree().create_timer(segundos).timeout
+	# Si llegó otro aviso mientras tanto, ese se encarga de ocultarlo.
+	if id_actual == _aviso_id:
+		_aviso.visible = false
+
+
+## Muestra un cuadro de diálogo con título, texto y uno o dos botones.
+## Si 'texto_no' está vacío solo sale el botón de la izquierda (un simple "Aceptar").
+## Quien lo llama espera el resultado con: await hud.dialogo_respondido
+func mostrar_dialogo(titulo: String, texto: String, texto_si: String, texto_no: String = "") -> void:
+	_dialogo_titulo.text = titulo
+	_dialogo_texto.text = texto
+	_dialogo_boton_si.text = texto_si
+	_dialogo_boton_no.text = texto_no
+	_dialogo_boton_no.visible = not texto_no.is_empty()
+	_dialogo.visible = true
+	# El foco permite elegir con el teclado (Enter) además del ratón.
+	_dialogo_boton_si.grab_focus.call_deferred()
+
+
+func _responder_dialogo(acepta: bool) -> void:
+	_dialogo.visible = false
+	dialogo_respondido.emit(acepta)
 
 
 # El retrato es el icono de vidas del personaje que eligió el jugador (personajes.json).

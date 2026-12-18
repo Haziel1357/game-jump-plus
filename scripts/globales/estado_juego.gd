@@ -169,6 +169,12 @@ func avanzar(jugador: int, casillas: int) -> void:
 	casillas_cambiadas.emit(jugador, casillas_recorridas[jugador])
 
 
+# Pone directamente las casillas recorridas (por ejemplo, al cambiar de camino).
+func fijar_casillas(jugador: int, total: int) -> void:
+	casillas_recorridas[jugador] = maxi(total, 0)
+	casillas_cambiadas.emit(jugador, casillas_recorridas[jugador])
+
+
 # Devuelve cuántas casillas lleva recorridas el jugador.
 func obtener_casillas(jugador: int) -> int:
 	return casillas_recorridas[jugador]
@@ -200,6 +206,22 @@ func ganar_sucres(jugador: int, cantidad: int = 1) -> void:
 	sucres[jugador] += cantidad
 	valor_sucres[jugador] += cantidad * VALOR_SUCRE
 	sucres_cambiados.emit(jugador, valor_sucres[jugador])
+
+
+# Suma una cantidad real de sucres (por ejemplo 50) sin pasar por monedas enteras.
+func sumar_valor_sucres(jugador: int, cantidad: int) -> void:
+	valor_sucres[jugador] += cantidad
+	sucres[jugador] = valor_sucres[jugador] / VALOR_SUCRE
+	sucres_cambiados.emit(jugador, valor_sucres[jugador])
+
+
+# Resta hasta 'cantidad' sucres (nunca baja de 0) y devuelve cuántos perdió de verdad.
+func restar_valor_sucres(jugador: int, cantidad: int) -> int:
+	var perdidos: int = mini(cantidad, valor_sucres[jugador])
+	valor_sucres[jugador] -= perdidos
+	sucres[jugador] = valor_sucres[jugador] / VALOR_SUCRE
+	sucres_cambiados.emit(jugador, valor_sucres[jugador])
+	return perdidos
 
 
 # Quita una cantidad real de sucres (50 o 100) y recalcula las monedas enteras.

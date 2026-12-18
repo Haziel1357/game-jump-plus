@@ -37,6 +37,12 @@ const TintePersonaje := preload("res://scripts/globales/tinte_personaje.gd")
 var camara_activa: bool = false
 
 var _puntos_path: PackedVector3Array = []
+# Marcadores (nodos) que corresponden a cada punto del camino, en el mismo orden.
+var _nodos_path: Array[Node3D] = []
+# Tramo de inicio (el nodo camino_node) y rama elegida después de la bifurcación.
+var _puntos_inicio: PackedVector3Array = []
+var _nodos_inicio: Array[Node3D] = []
+var _rama_actual: Node3D = null
 var _indice_siguiente: int = 0
 var _saltando: bool = false
 var _anim_player: AnimationPlayer = null
@@ -54,18 +60,7 @@ func _ready() -> void:
 		_buscar_nombres_animaciones(nodo_visual)
 	
 	if camino_node != null:
-		_puntos_path.clear()
-		
-		if camino_node is Path3D and (camino_node as Path3D).curve != null:
-			var curva := (camino_node as Path3D).curve
-			var transform_global := camino_node.global_transform
-			for i in range(curva.point_count):
-				_puntos_path.append(transform_global * curva.get_point_position(i))
-		else:
-			for hijo in camino_node.get_children():
-				if hijo is Node3D:
-					_puntos_path.append(hijo.global_position)
-
+		_cargar_camino()
 		if _puntos_path.size() > 0:
 			global_position = _puntos_path[0] + Vector3(0, desfase_altura, 0)
 			_indice_siguiente = 1
@@ -107,9 +102,89 @@ func _unhandled_input(event: InputEvent) -> void:
 		avanzar_siguiente_punto()
 
 
+# Lee los marcadores del camino (camino_node) y los guarda como lista de puntos.
+# Con la bifurcación del mapa, camino_node es solo el TRAMO DE INICIO de este jugador;
+# la rama (izquierda o derecha) se le agrega después con usar_rama().
+func _cargar_camino() -> void:
+	_puntos_path.clear()
+	_nodos_path.clear()
+	if camino_node is Path3D and (camino_node as Path3D).curve != null:
+		var curva := (camino_node as Path3D).curve
+		var transform_global := camino_node.global_transform
+		for i in range(curva.point_count):
+			_puntos_path.append(transform_global * curva.get_point_position(i))
+			_nodos_path.append(null)
+	else:
+		for hijo in camino_node.get_children():
+			if hijo is Node3D:
+				_puntos_path.append(hijo.global_position)
+				_nodos_path.append(hijo)
+	_puntos_inicio = _puntos_path.duplicate()
+	_nodos_inicio = _nodos_path.duplicate()
+	_rama_actual = null
+
+
+## Agrega al tramo de inicio la rama elegida (un nodo con marcadores). Si ya había otra
+## rama, se reemplaza. Con 'indice_en_rama' >= 0 el personaje queda parado en ese marcador
+## de la rama (por ejemplo, al cruzar de lado en la estatua); sin él queda en la bifurcación
+## (último marcador del inicio) y su siguiente salto va al primer marcador de la rama.
+## No lo mueve: solo cambia la lista de puntos.
+func usar_rama(rama: Node3D, indice_en_rama: int = -1) -> void:
+	_rama_actual = rama
+	_puntos_path = _puntos_inicio.duplicate()
+	_nodos_path = _nodos_inicio.duplicate()
+	for hijo in rama.get_children():
+		if hijo is Node3D:
+			_puntos_path.append(hijo.global_position)
+			_nodos_path.append(hijo)
+	if indice_en_rama >= 0:
+		_indice_siguiente = _puntos_inicio.size() + indice_en_rama + 1
+	else:
+		_indice_siguiente = _puntos_inicio.size()
+	_indice_siguiente = clampi(_indice_siguiente, 1, _puntos_path.size())
+	_mirar_hacia_siguiente_punto()
+
+
+## Rama que está usando ahora (null si todavía no eligió).
+func rama_actual() -> Node3D:
+	return _rama_actual
+
+
+## Total de casillas que tendría su camino si eligiera esa rama (sin cambiar nada).
+func total_con_rama(rama: Node3D) -> int:
+	var cuenta: int = 0
+	for hijo in rama.get_children():
+		if hijo is Node3D:
+			cuenta += 1
+	return maxi(_puntos_inicio.size() + cuenta - 1, 0)
+
+
+## Número de la casilla donde está parado (0 = salida).
+func indice_actual() -> int:
+	return maxi(_indice_siguiente - 1, 0)
+
+
+## Marcador (Marker3D) de la casilla donde está parado; null si no hay.
+func marcador_actual() -> Node3D:
+	var i: int = indice_actual()
+	if i < _nodos_path.size():
+		return _nodos_path[i]
+	return null
+
+
 ## Cuántos saltos tiene su camino (marcadores - 1). Es lo que debe avanzar para ganar.
 func total_casillas() -> int:
 	return maxi(_puntos_path.size() - 1, 0)
+
+
+## Salta UNA casilla hacia atrás (sin celebración). Devuelve false si ya está en la salida.
+func retroceder_un_punto() -> bool:
+	if _saltando or indice_actual() <= 0:
+		return false
+	var destino := _puntos_path[indice_actual() - 1] + Vector3(0, desfase_altura, 0)
+	_indice_siguiente -= 1
+	await _realizar_secuencia_salto(destino, false, false)
+	return true
 
 
 func responder_correcto() -> void:
@@ -138,7 +213,9 @@ func responder_incorrecto() -> void:
 	_reproducir_animacion(anim_idle, 0.15)
 
 
-func avanzar_siguiente_punto() -> void:
+## Salta a la siguiente casilla del camino. Si 'con_celebracion' es falso se salta la
+## celebración (Salto_360): sirve para los saltos seguidos de una tirada de varios pasos.
+func avanzar_siguiente_punto(con_celebracion: bool = true) -> void:
 	if _saltando or _puntos_path.size() < 2 or _indice_siguiente >= _puntos_path.size():
 		return
 
@@ -146,10 +223,44 @@ func avanzar_siguiente_punto() -> void:
 	var es_ultimo_punto := (_indice_siguiente == _puntos_path.size() - 1)
 	_indice_siguiente += 1
 	
-	await _realizar_secuencia_salto(destino, es_ultimo_punto)
+	await _realizar_secuencia_salto(destino, es_ultimo_punto, con_celebracion)
 
 
-func _realizar_secuencia_salto(destino: Vector3, es_victoria: bool) -> void:
+## Salta de marcador en marcador por una lista de posiciones (por ejemplo, un desvío
+## hacia la estatua). No toca el camino principal: el siguiente punto sigue siendo el mismo.
+func recorrer_puntos(puntos: PackedVector3Array) -> void:
+	for punto in puntos:
+		await _realizar_secuencia_salto(punto + Vector3(0, desfase_altura, 0), false, false)
+
+
+## Posición del suelo donde está parado el personaje (sin el desfase de altura).
+## Sirve para volver exactamente al mismo sitio después de un desvío.
+func posicion_en_suelo() -> Vector3:
+	return global_position - Vector3(0, desfase_altura, 0)
+
+
+## Gira al personaje para mirar hacia un punto del mundo (solo en horizontal).
+func mirar_hacia(punto: Vector3) -> void:
+	_orientar_visual_hacia(punto)
+
+
+## Celebra en el sitio (animación de victoria) y espera a que termine.
+func celebrar() -> void:
+	if _saltando:
+		return
+	_saltando = true
+	_resetear_posicion_visual()
+	if _anim_player != null and _anim_player.has_animation(anim_victoria):
+		_reproducir_animacion(anim_victoria, 0.12)
+		await _anim_player.animation_finished
+	else:
+		await get_tree().create_timer(1.0).timeout
+	_resetear_posicion_visual()
+	_saltando = false
+	_reproducir_animacion(anim_idle, 0.15)
+
+
+func _realizar_secuencia_salto(destino: Vector3, es_victoria: bool, celebrar_antes: bool = true) -> void:
 	_saltando = true
 	var origen := global_position
 
@@ -157,8 +268,8 @@ func _realizar_secuencia_salto(destino: Vector3, es_victoria: bool) -> void:
 	_resetear_posicion_visual()
 	_orientar_visual_hacia(destino)
 
-	# 2. Celebración acierto (Salto_360 en el sitio)
-	if _anim_player != null and _anim_player.has_animation(anim_salto_360):
+	# 2. Celebración acierto (Salto_360 en el sitio). Los desvíos la saltan.
+	if celebrar_antes and _anim_player != null and _anim_player.has_animation(anim_salto_360):
 		var duracion_360 := _anim_player.get_animation(anim_salto_360).length
 		_reproducir_animacion(anim_salto_360, 0.08, 1.2)
 		var espera_360 := maxf((duracion_360 / 1.2) * 0.82, 0.1)

@@ -12,21 +12,24 @@
 [ext_resource type="Script" uid="uid://dr0a6tgtbvq66" path="res://escenas/objetos/agua/agua.gd" id="10_jh10v"]
 [ext_resource type="PackedScene" uid="uid://cdp3nye7apjns" path="res://interfaz/menu_pausa.tscn" id="10_kckb2"]
 [ext_resource type="Script" uid="uid://cxpj08ohxk8d6" path="res://escenas/objetos/mapa/cargador_mapa.gd" id="11_mapa"]
+[ext_resource type="Script" path="res://escenas/objetos/camara/camara_juego.gd" id="12_camara"]
+[ext_resource type="Script" path="res://escenas/objetos/desvio/desvio_estatua.gd" id="13_desvio"]
+[ext_resource type="Script" path="res://escenas/objetos/desvio/desvio_tienda.gd" id="14_tienda"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mg33e"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_abslf"]
 render_priority = 0
 shader = ExtResource("10_jcqeh")
-shader_parameter/color_profundo = Color(0.01, 0.12, 0.42, 0.95)
-shader_parameter/color_superficie = Color(0.08, 0.48, 0.78, 0.88)
-shader_parameter/color_crestas = Color(0.4, 0.85, 0.95, 0.6)
+shader_parameter/color_profundo = Color(0.01, 0.12, 0.42, 1)
+shader_parameter/color_superficie = Color(0.08, 0.48, 0.78, 1)
+shader_parameter/color_crestas = Color(0.4, 0.85, 0.95, 1)
 shader_parameter/velocidad = 0.8
-shader_parameter/escala_onda = 16.0
+shader_parameter/escala_onda = 32.0
 shader_parameter/fuerza_deformacion = 0.4
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mg33e"]
-size = Vector2(300, 300)
+size = Vector2(600, 600)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pnm2c"]
 sky_top_color = Color(0.10980392, 0.49411765, 0.8392157, 1)
@@ -49,14 +52,17 @@ transform = Transform3D(0.8660254, -0.3535534, 0.3535534, 0, 0.7071068, 0.707106
 shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="Cámara y luz" unique_id=21022145]
-transform = Transform3D(-0.69017357, -0.3735421, 0.61977965, 0.031251386, 0.84028566, 0.54124236, -0.7229687, 0.39292014, -0.56826925, 6.896993, 9.407942, 5.15168)
 current = true
-fov = 92.95577
+script = ExtResource("12_camara")
+centro_general = Vector3(5, 5, 76.4)
+distancia_general = 304.0
+cabeceo_general = -50.0
+fov_general = 35.0
 
 [node name="Jugador1" type="CharacterBody3D" parent="." unique_id=148476643 node_paths=PackedStringArray("camino_node")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_5sfon")
-camino_node = NodePath("../Camino izquierda")
+camino_node = NodePath("../Inicio jugador 1")
 
 [node name="Robot" parent="Jugador1" unique_id=2120732835 instance=ExtResource("3_ly0wt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.094946384, 0, 0.13211012)
@@ -76,7 +82,7 @@ fov = 70.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7981486, 0.96, 4.1563516)
 up_direction = Vector3(0.8792703, 0.47632322, 0)
 script = ExtResource("1_5sfon")
-camino_node = NodePath("../Camino derecha")
+camino_node = NodePath("../Inicio jugador 2")
 
 [node name="ROBOT!_3" parent="Jugador2" unique_id=827052337 instance=ExtResource("2_ly0wt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5620437, 0)
@@ -89,319 +95,457 @@ shape = SubResource("CapsuleShape3D_mg33e")
 transform = Transform3D(-0.7499071, 0.2890721, -0.59504336, -0.08448921, 0.8502616, 0.5195352, 0.65612566, 0.4398778, -0.6131938, -1.9228234, 2.7343767, -1.9876206)
 fov = 70.0
 
-[node name="Camino izquierda" type="Node3D" parent="." unique_id=1672007182]
+[node name="Inicio jugador 1" type="Node3D" parent="."]
 
-[node name="Casilla 00 (Salida)" type="Marker3D" parent="Camino izquierda" unique_id=1213198981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.524, 5.018, -15.864)
-
-[node name="Casilla 01 (Concha 1)" type="Marker3D" parent="Camino izquierda" unique_id=1163671275]
+[node name="Casilla 00 (Concha 1)" type="Marker3D" parent="Inicio jugador 1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.04, 1.613, -12.238)
+metadata/color = "verde"
 
-[node name="Casilla 02 (Concha 4)" type="Marker3D" parent="Camino izquierda" unique_id=472745643]
+[node name="Casilla 01 (Concha 4)" type="Marker3D" parent="Inicio jugador 1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.702, 2.289, -8.342)
+metadata/color = "azul"
 
-[node name="Casilla 03 (Concha 41)" type="Marker3D" parent="Camino izquierda" unique_id=392419243]
+[node name="Casilla 02 (Concha 41)" type="Marker3D" parent="Inicio jugador 1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.209, 2.912, -2.94)
+metadata/color = "rosa"
 
-[node name="Casilla 04 (Concha 3)" type="Marker3D" parent="Camino izquierda" unique_id=1996920734]
+[node name="Casilla 03 (Concha 3)" type="Marker3D" parent="Inicio jugador 1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.016, 4.054, 1.93)
+metadata/color = "naranja"
 
-[node name="Casilla 05 (Concha 0)" type="Marker3D" parent="Camino izquierda" unique_id=1173912004]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.337, 5.542, 8.109)
+[node name="Casilla 04 (Concha 89)" type="Marker3D" parent="Inicio jugador 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.534, 5.16, 8.116)
+metadata/color = "turquesa"
+metadata/evento = "camino"
 
-[node name="Casilla 06 (Concha 48)" type="Marker3D" parent="Camino izquierda" unique_id=1405325061]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.641, 1.792, 14.724)
+[node name="Inicio jugador 2" type="Node3D" parent="."]
 
-[node name="Casilla 07 (Concha 38)" type="Marker3D" parent="Camino izquierda" unique_id=212230315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.757, 2.507, 15.015)
-
-[node name="Casilla 08 (Concha 49)" type="Marker3D" parent="Camino izquierda" unique_id=525668180]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.747, 1.577, 16.98)
-
-[node name="Casilla 09 (Concha 50)" type="Marker3D" parent="Camino izquierda" unique_id=1736124975]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.527, 1.639, 18.183)
-
-[node name="Casilla 10 (Concha 51)" type="Marker3D" parent="Camino izquierda" unique_id=295570473]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.533, 4.208, 19.461)
-
-[node name="Casilla 11 (Concha 2)" type="Marker3D" parent="Camino izquierda" unique_id=1657061297]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.824, 6.695, 21.68)
-
-[node name="Casilla 12 (Concha 53)" type="Marker3D" parent="Camino izquierda" unique_id=701253617]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.709, 8.694, 20.16)
-
-[node name="Casilla 13 (Concha 52)" type="Marker3D" parent="Camino izquierda" unique_id=813667975]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.067, 10.25, 24.326)
-
-[node name="Casilla 14 (Concha 54)" type="Marker3D" parent="Camino izquierda" unique_id=1983696379]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.008, 11.108, 23.858)
-
-[node name="Casilla 15 (Concha 55)" type="Marker3D" parent="Camino izquierda" unique_id=1229179674]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.772, 11.365, 29.355)
-
-[node name="Casilla 16 (Concha 56)" type="Marker3D" parent="Camino izquierda" unique_id=438702802]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.191, 12.61, 31.588)
-
-[node name="Casilla 17 (Concha 57)" type="Marker3D" parent="Camino izquierda" unique_id=1078654580]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.252, 11.565, 37.804)
-
-[node name="Casilla 18 (Concha 58)" type="Marker3D" parent="Camino izquierda" unique_id=1445421701]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.526, 10.696, 44.695)
-
-[node name="Casilla 19 (Concha 59)" type="Marker3D" parent="Camino izquierda" unique_id=1412209549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.995, 10.167, 50.634)
-
-[node name="Casilla 20 (Concha 60)" type="Marker3D" parent="Camino izquierda" unique_id=1052063913]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.155, 10.242, 56.348)
-
-[node name="Casilla 21 (Concha 61)" type="Marker3D" parent="Camino izquierda" unique_id=349284631]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.972, 8.699, 63.365)
-
-[node name="Casilla 22 (Concha 62)" type="Marker3D" parent="Camino izquierda" unique_id=874311288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.134, 6.527, 71.282)
-
-[node name="Casilla 23 (Concha 64)" type="Marker3D" parent="Camino izquierda" unique_id=1024649724]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.021, 5.975, 77.119)
-
-[node name="Casilla 24 (Concha 65)" type="Marker3D" parent="Camino izquierda" unique_id=989833299]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.222, 5.572, 81.257)
-
-[node name="Casilla 25 (Concha 66)" type="Marker3D" parent="Camino izquierda" unique_id=870002266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.699, 4.675, 86.858)
-
-[node name="Casilla 26 (Concha 67)" type="Marker3D" parent="Camino izquierda" unique_id=1779540021]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.466, 4.113, 89.961)
-
-[node name="Casilla 27 (Concha 68)" type="Marker3D" parent="Camino izquierda" unique_id=112349059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.995, 4.635, 94.728)
-
-[node name="Casilla 28 (Concha 69)" type="Marker3D" parent="Camino izquierda" unique_id=1802275557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.192, 4.835, 101.721)
-
-[node name="Casilla 29 (Concha 70)" type="Marker3D" parent="Camino izquierda" unique_id=582495091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.335, 5.519, 108.009)
-
-[node name="Casilla 30 (Concha 71)" type="Marker3D" parent="Camino izquierda" unique_id=1635035119]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.583, 4.57, 102.917)
-
-[node name="Casilla 31 (Concha 72)" type="Marker3D" parent="Camino izquierda" unique_id=487802046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.424, 3.177, 115.08)
-
-[node name="Casilla 32 (Concha 37)" type="Marker3D" parent="Camino izquierda" unique_id=606969115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.242, 3.034, 119.878)
-
-[node name="Casilla 33 (Concha 44)" type="Marker3D" parent="Camino izquierda" unique_id=148671006]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.365, 2.914, 125.674)
-
-[node name="Casilla 34 (Concha 46)" type="Marker3D" parent="Camino izquierda" unique_id=499040433]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.185, 2.998, 130.937)
-
-[node name="Casilla 35 (Concha 40)" type="Marker3D" parent="Camino izquierda" unique_id=1297642293]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.629, 6.992, 136.605)
-
-[node name="Casilla 36 (Concha 43)" type="Marker3D" parent="Camino izquierda" unique_id=445953214]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.417, 9.711, 140.164)
-
-[node name="Casilla 37 (Concha 42)" type="Marker3D" parent="Camino izquierda" unique_id=1461844942]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.852, 11.074, 143.982)
-
-[node name="Casilla 38 (Meta)" type="Marker3D" parent="Camino izquierda" unique_id=940088945]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.64, 11.12, 150)
-
-[node name="Camino derecha" type="Node3D" parent="." unique_id=873392789]
-
-[node name="Casilla 00 (Salida)" type="Marker3D" parent="Camino derecha" unique_id=835311701]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.124, 5.018, -15.864)
-
-[node name="Casilla 01 (Concha 5)" type="Marker3D" parent="Camino derecha" unique_id=724958978]
+[node name="Casilla 00 (Concha 5)" type="Marker3D" parent="Inicio jugador 2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.038, 1.91, -13.306)
+metadata/color = "rosa"
 
-[node name="Casilla 02 (Concha 6)" type="Marker3D" parent="Camino derecha" unique_id=567579418]
+[node name="Casilla 01 (Concha 6)" type="Marker3D" parent="Inicio jugador 2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.363, 2.732, -8.453)
+metadata/color = "verde"
 
-[node name="Casilla 03 (Concha 47)" type="Marker3D" parent="Camino derecha" unique_id=1036384700]
+[node name="Casilla 02 (Concha 47)" type="Marker3D" parent="Inicio jugador 2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.68, 3.76, -4.569)
+metadata/color = "naranja"
 
-[node name="Casilla 04 (Concha 94)" type="Marker3D" parent="Camino derecha" unique_id=1575972668]
+[node name="Casilla 03 (Concha 94)" type="Marker3D" parent="Inicio jugador 2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.758, 3.78, -0.146)
+metadata/color = "azul"
 
-[node name="Casilla 05 (Concha 39)" type="Marker3D" parent="Camino derecha" unique_id=353125720]
+[node name="Casilla 04 (Concha 89)" type="Marker3D" parent="Inicio jugador 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.534, 5.16, 8.116)
+metadata/color = "turquesa"
+metadata/evento = "camino"
+
+[node name="Rama izquierda" type="Node3D" parent="."]
+
+[node name="Casilla 05 (Concha 0)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.337, 5.542, 8.109)
+metadata/color = "rosa"
+
+[node name="Casilla 06 (Concha 38)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.757, 2.507, 15.015)
+metadata/color = "verde"
+
+[node name="Casilla 07 (Concha 49)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.747, 1.577, 16.98)
+metadata/color = "azul"
+
+[node name="Casilla 08 (Concha 50)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.527, 1.639, 18.183)
+metadata/color = "naranja"
+
+[node name="Casilla 09 (Concha 51)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.533, 4.208, 19.461)
+metadata/color = "rosa"
+
+[node name="Casilla 10 (Concha 2)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.824, 6.695, 21.68)
+metadata/color = "naranja"
+
+[node name="Casilla 11 (Concha 53)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.709, 8.694, 20.16)
+metadata/color = "azul"
+
+[node name="Casilla 12 (Concha 52)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.067, 10.25, 24.326)
+metadata/color = "rosa"
+
+[node name="Casilla 13 (Concha 54)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.008, 11.108, 23.858)
+metadata/color = "verde"
+
+[node name="Casilla 14 (Concha 55)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.772, 11.365, 29.355)
+metadata/color = "naranja"
+
+[node name="Casilla 15 (Concha 56)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.191, 12.61, 31.588)
+metadata/color = "azul"
+
+[node name="Casilla 16 (Concha 57)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.252, 11.565, 37.804)
+metadata/color = "rosa"
+
+[node name="Casilla 17 (Concha 58)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.526, 10.696, 44.695)
+metadata/color = "naranja"
+
+[node name="Casilla 18 (Concha 59)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.995, 10.167, 50.634)
+metadata/color = "verde"
+
+[node name="Casilla 19 (Concha 60)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.155, 10.242, 56.348)
+metadata/color = "rosa"
+
+[node name="Casilla 20 (Concha 61)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.972, 8.699, 63.365)
+metadata/color = "azul"
+
+[node name="Casilla 21 (Concha 62)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.134, 6.527, 71.282)
+metadata/color = "turquesa"
+metadata/evento = "estatua"
+metadata/lado = "izquierda"
+
+[node name="Casilla 22 (Concha 64)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.021, 5.975, 77.119)
+metadata/color = "verde"
+
+[node name="Casilla 23 (Concha 65)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.222, 5.572, 81.257)
+metadata/color = "azul"
+
+[node name="Casilla 24 (Concha 66)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.699, 4.675, 86.858)
+metadata/color = "rosa"
+
+[node name="Casilla 25 (Concha 67)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.466, 4.113, 89.961)
+metadata/color = "naranja"
+
+[node name="Casilla 26 (Concha 68)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.995, 4.635, 94.728)
+metadata/color = "verde"
+
+[node name="Casilla 27 (Concha 69)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.192, 4.835, 101.721)
+metadata/color = "rosa"
+
+[node name="Casilla 28 (Concha 70)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.335, 5.519, 108.009)
+metadata/color = "naranja"
+
+[node name="Casilla 29 (Concha 71)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.583, 4.57, 102.917)
+metadata/color = "turquesa"
+metadata/evento = "tienda"
+metadata/lado = "izquierda"
+
+[node name="Casilla 30 (Concha 72)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.424, 3.177, 115.08)
+metadata/color = "verde"
+
+[node name="Casilla 31 (Concha 37)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.242, 3.034, 119.878)
+metadata/color = "rosa"
+
+[node name="Casilla 32 (Concha 44)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.365, 2.914, 125.674)
+metadata/color = "naranja"
+
+[node name="Casilla 33 (Concha 46)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.185, 2.998, 130.937)
+metadata/color = "azul"
+
+[node name="Casilla 34 (Concha 40)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.629, 6.992, 136.605)
+metadata/color = "verde"
+
+[node name="Casilla 35 (Concha 43)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.417, 9.711, 140.164)
+metadata/color = "naranja"
+
+[node name="Casilla 36 (Concha 42)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.852, 11.074, 143.982)
+metadata/color = "azul"
+
+[node name="Casilla 37 (Meta)" type="Marker3D" parent="Rama izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.64, 11.12, 150.0)
+
+[node name="Rama derecha" type="Node3D" parent="."]
+
+[node name="Casilla 05 (Concha 39)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.474, 3.762, 5.014)
+metadata/color = "verde"
 
-[node name="Casilla 06 (Concha 7)" type="Marker3D" parent="Camino derecha" unique_id=1872036017]
+[node name="Casilla 06 (Concha 7)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.014, 2.84, 7.129)
+metadata/color = "rosa"
 
-[node name="Casilla 07 (Concha 8)" type="Marker3D" parent="Camino derecha" unique_id=1348241125]
+[node name="Casilla 07 (Concha 8)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.591, 1.706, 7.876)
+metadata/color = "naranja"
 
-[node name="Casilla 08 (Concha 11)" type="Marker3D" parent="Camino derecha" unique_id=1633989764]
+[node name="Casilla 08 (Concha 11)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.301, 1.617, 7.835)
+metadata/color = "verde"
 
-[node name="Casilla 09 (Concha 26)" type="Marker3D" parent="Camino derecha" unique_id=811697736]
+[node name="Casilla 09 (Concha 26)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.242, 2.878, 8.816)
+metadata/color = "azul"
 
-[node name="Casilla 10 (Concha 10)" type="Marker3D" parent="Camino derecha" unique_id=806137931]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.511, 4.358, 10.981)
+[node name="Casilla 10 (Concha 15)" type="Marker3D" parent="Rama derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.708, 4.509, 11.555)
+metadata/color = "rosa"
 
-[node name="Casilla 11 (Concha 12)" type="Marker3D" parent="Camino derecha" unique_id=1209128498]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.799, 4.316, 8.058)
-
-[node name="Casilla 12 (Concha 17)" type="Marker3D" parent="Camino derecha" unique_id=1050580530]
+[node name="Casilla 11 (Concha 17)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.947, 5.64, 14.859)
+metadata/color = "naranja"
 
-[node name="Casilla 13 (Concha 25)" type="Marker3D" parent="Camino derecha" unique_id=264905735]
+[node name="Casilla 12 (Concha 25)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.2, 6.009, 18.314)
+metadata/color = "verde"
 
-[node name="Casilla 14 (Concha 14)" type="Marker3D" parent="Camino derecha" unique_id=1659463271]
+[node name="Casilla 13 (Concha 14)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.992, 5.297, 21.686)
+metadata/color = "azul"
 
-[node name="Casilla 15 (Concha 18)" type="Marker3D" parent="Camino derecha" unique_id=1622632686]
+[node name="Casilla 14 (Concha 20)" type="Marker3D" parent="Rama derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.911, 4.552, 28.401)
+metadata/color = "turquesa"
+metadata/evento = "estatua"
+metadata/lado = "derecha"
+
+[node name="Casilla 15 (Concha 18)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.734, 4.215, 26.21)
+metadata/color = "naranja"
 
-[node name="Casilla 16 (Concha 16)" type="Marker3D" parent="Camino derecha" unique_id=575545261]
+[node name="Casilla 16 (Concha 16)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.328, 3.366, 31.296)
+metadata/color = "rosa"
 
-[node name="Casilla 17 (Concha 24)" type="Marker3D" parent="Camino derecha" unique_id=617295720]
+[node name="Casilla 17 (Concha 24)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.753, 3.281, 36.052)
+metadata/color = "verde"
 
-[node name="Casilla 18 (Concha 21)" type="Marker3D" parent="Camino derecha" unique_id=1321689090]
+[node name="Casilla 18 (Concha 21)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.498, 4.088, 40.878)
+metadata/color = "turquesa"
+metadata/evento = "tienda"
+metadata/lado = "derecha"
 
-[node name="Casilla 19 (Concha 19)" type="Marker3D" parent="Camino derecha" unique_id=1127376933]
+[node name="Casilla 19 (Concha 19)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.476, 3.845, 42.251)
+metadata/color = "naranja"
 
-[node name="Casilla 20 (Concha 90)" type="Marker3D" parent="Camino derecha" unique_id=105237613]
+[node name="Casilla 20 (Concha 90)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.678, 2.49, 50.395)
+metadata/color = "azul"
 
-[node name="Casilla 21 (Concha 91)" type="Marker3D" parent="Camino derecha" unique_id=876567112]
+[node name="Casilla 21 (Concha 91)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.764, 3.6, 54.953)
+metadata/color = "rosa"
 
-[node name="Casilla 22 (Concha 92)" type="Marker3D" parent="Camino derecha" unique_id=831062461]
+[node name="Casilla 22 (Concha 92)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.011, 3.566, 59.942)
+metadata/color = "verde"
 
-[node name="Casilla 23 (Concha 93)" type="Marker3D" parent="Camino derecha" unique_id=955859212]
+[node name="Casilla 23 (Concha 93)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.066, 2.459, 64.434)
+metadata/color = "naranja"
 
-[node name="Casilla 24 (Concha 27)" type="Marker3D" parent="Camino derecha" unique_id=640054119]
+[node name="Casilla 24 (Concha 27)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.39, 3.433, 68.845)
+metadata/color = "azul"
 
-[node name="Casilla 25 (Concha 28)" type="Marker3D" parent="Camino derecha" unique_id=1590016812]
+[node name="Casilla 25 (Concha 28)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.404, 5.012, 72.412)
+metadata/color = "rosa"
 
-[node name="Casilla 26 (Concha 29)" type="Marker3D" parent="Camino derecha" unique_id=1166301588]
+[node name="Casilla 26 (Concha 29)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.984, 5.787, 75.858)
+metadata/color = "verde"
 
-[node name="Casilla 27 (Concha 45)" type="Marker3D" parent="Camino derecha" unique_id=483741193]
+[node name="Casilla 27 (Concha 45)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.985, 6.732, 79.491)
+metadata/color = "naranja"
 
-[node name="Casilla 28 (Concha 23)" type="Marker3D" parent="Camino derecha" unique_id=417954436]
+[node name="Casilla 28 (Concha 23)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.066, 6.152, 84.743)
+metadata/color = "rosa"
 
-[node name="Casilla 29 (Concha 22)" type="Marker3D" parent="Camino derecha" unique_id=1432027094]
+[node name="Casilla 29 (Concha 22)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.568, 5.302, 88.584)
+metadata/color = "verde"
 
-[node name="Casilla 30 (Concha 31)" type="Marker3D" parent="Camino derecha" unique_id=1113555948]
+[node name="Casilla 30 (Concha 31)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.029, 3.197, 94.134)
+metadata/color = "rosa"
 
-[node name="Casilla 31 (Concha 32)" type="Marker3D" parent="Camino derecha" unique_id=946750825]
+[node name="Casilla 31 (Concha 32)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.32, 2.928, 99.013)
+metadata/color = "naranja"
 
-[node name="Casilla 32 (Concha 33)" type="Marker3D" parent="Camino derecha" unique_id=1649148289]
+[node name="Casilla 32 (Concha 33)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.077, 3.056, 104.794)
+metadata/color = "verde"
 
-[node name="Casilla 33 (Concha 34)" type="Marker3D" parent="Camino derecha" unique_id=695846659]
+[node name="Casilla 33 (Concha 34)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.853, 3.253, 110.848)
+metadata/color = "rosa"
 
-[node name="Casilla 34 (Concha 35)" type="Marker3D" parent="Camino derecha" unique_id=447074321]
+[node name="Casilla 34 (Concha 35)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.643, 3.785, 116.17)
+metadata/color = "azul"
 
-[node name="Casilla 35 (Concha 30)" type="Marker3D" parent="Camino derecha" unique_id=800247705]
+[node name="Casilla 35 (Concha 30)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.325, 5.738, 124.829)
+metadata/color = "naranja"
 
-[node name="Casilla 36 (Concha 36)" type="Marker3D" parent="Camino derecha" unique_id=574208275]
+[node name="Casilla 36 (Concha 36)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.654, 8.904, 131.985)
+metadata/color = "verde"
 
-[node name="Casilla 37 (Concha 112)" type="Marker3D" parent="Camino derecha" unique_id=619654503]
+[node name="Casilla 37 (Concha 112)" type="Marker3D" parent="Rama derecha"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.138, 11.658, 139.811)
+metadata/color = "rosa"
 
-[node name="Casilla 38 (Meta)" type="Marker3D" parent="Camino derecha" unique_id=1029704411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.64, 11.12, 150)
+[node name="Casilla 38 (Meta)" type="Marker3D" parent="Rama derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.64, 11.12, 150.0)
+
+[node name="Desvio estatua izquierda" type="Node3D" parent="."]
+script = ExtResource("13_desvio")
+
+[node name="Paso 1 (Concha 73)" type="Marker3D" parent="Desvio estatua izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.368, 3.944, 69.607)
+
+[node name="Paso 2 (Concha 74)" type="Marker3D" parent="Desvio estatua izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.168, 2.396, 67.226)
+
+[node name="Paso 3 (Concha 75)" type="Marker3D" parent="Desvio estatua izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.585, 2.429, 65.174)
+
+[node name="Paso 4 (Concha 76)" type="Marker3D" parent="Desvio estatua izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.761, 2.45, 62.767)
+
+[node name="Paso 5 (Concha 78)" type="Marker3D" parent="Desvio estatua izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.101, 2.359, 60.903)
+
+[node name="Paso 6 (Concha 77)" type="Marker3D" parent="Desvio estatua izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.851, 2.917, 58.875)
+
+[node name="Paso 7 (Concha 79)" type="Marker3D" parent="Desvio estatua izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.569, 4.41, 54.543)
+
+[node name="Paso 8 (Frente a George oeste)" type="Marker3D" parent="Desvio estatua izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 3.46, 52.3)
+
+[node name="Estatua" type="Marker3D" parent="Desvio estatua izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 3.5, 52.3)
+
+[node name="Rodeo 1" type="Marker3D" parent="Desvio estatua izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 4.04, 49.5)
+
+[node name="Desvio estatua derecha" type="Node3D" parent="."]
+script = ExtResource("13_desvio")
+
+[node name="Paso 1 (Concha 20)" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.911, 4.552, 28.401)
+
+[node name="Paso 2 (Concha 86)" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.833, 2.092, 31.197)
+
+[node name="Paso 3 (Concha 87)" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.125, 1.814, 33.691)
+
+[node name="Paso 4 (Concha 88)" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.809, 1.857, 36.083)
+
+[node name="Paso 5 (Concha 85)" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.752, 1.828, 38.516)
+
+[node name="Paso 6 (Concha 84)" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.122, 1.907, 41.896)
+
+[node name="Paso 7 (Concha 83)" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.289, 2.971, 44.726)
+
+[node name="Paso 8 (Concha 82)" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.458, 3.899, 47.087)
+
+[node name="Paso 9 (Frente a George este)" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 3.35, 52.3)
+
+[node name="Estatua" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 3.5, 52.3)
+
+[node name="Rodeo 1" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 4.04, 49.5)
+
+[node name="Rodeo 2" type="Marker3D" parent="Desvio estatua derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.344, 4.298, 49.21)
+
+[node name="Desvio tienda izquierda" type="Node3D" parent="."]
+script = ExtResource("14_tienda")
+
+[node name="Paso 1" type="Marker3D" parent="Desvio tienda izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 1.39, 96.6)
+
+[node name="Paso 2" type="Marker3D" parent="Desvio tienda izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.07, 93.7)
+
+[node name="Paso 3" type="Marker3D" parent="Desvio tienda izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.09, 91.2)
+
+[node name="Paso 4" type="Marker3D" parent="Desvio tienda izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 1.17, 88.6)
+
+[node name="Paso 5" type="Marker3D" parent="Desvio tienda izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0, 4.52, 84.0)
+
+[node name="Paso 6 (Concha amarilla)" type="Marker3D" parent="Desvio tienda izquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.1, 5.35, 80.8)
+
+[node name="Desvio tienda derecha" type="Node3D" parent="."]
+script = ExtResource("14_tienda")
+
+[node name="Paso 1" type="Marker3D" parent="Desvio tienda derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.6, 1.31, 46.1)
+
+[node name="Paso 2" type="Marker3D" parent="Desvio tienda derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.2, 1.23, 53.2)
+
+[node name="Paso 3" type="Marker3D" parent="Desvio tienda derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.2, 1.22, 59.9)
+
+[node name="Paso 4" type="Marker3D" parent="Desvio tienda derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.2, 1.51, 67.1)
+
+[node name="Paso 5" type="Marker3D" parent="Desvio tienda derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.0, 2.9, 74.0)
+
+[node name="Paso 6" type="Marker3D" parent="Desvio tienda derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.0, 3.79, 78.0)
+
+[node name="Paso 7 (Concha amarilla)" type="Marker3D" parent="Desvio tienda derecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.1, 5.35, 80.8)
 
 [node name="Mapa" type="Node3D" parent="." unique_id=42615888]
 script = ExtResource("11_mapa")
 
-[node name="Mar" type="Node3D" parent="." unique_id=1519625636]
-transform = Transform3D(1, 0, 0, 0, 0.99918216, 0.040433865, 0, -0.040433865, 0.99918216, 282.89346, 1, 805.5035)
-
-[node name="Agua" type="MeshInstance3D" parent="Mar" unique_id=1626942058]
-transform = Transform3D(1, 0, 0, 0, 0.9991823, -0.04043386, 0, 0.04043386, 0.9991823, -282.99185, 32.56472, -804.7237)
+[node name="Agua" type="MeshInstance3D" parent="." unique_id=1771224608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, 76)
 material_override = SubResource("ShaderMaterial_abslf")
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_mg33e")
 script = ExtResource("10_jh10v")
-
-[node name="Agua2" type="MeshInstance3D" parent="Mar" unique_id=1008273269]
-transform = Transform3D(1, 0, 0, 0, 0.9991823, -0.04043387, 0, 0.04043387, 0.9991823, -283.39658, 20.457863, -505.54474)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua5" type="MeshInstance3D" parent="Mar" unique_id=1423110572]
-transform = Transform3D(1, 0, 0, 0, 0.99921113, -0.03971553, 0, 0.03971553, 0.99921113, -283.39658, 8.910961, -220.20337)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua7" type="MeshInstance3D" parent="Mar" unique_id=1411980786]
-transform = Transform3D(1, 0, 0, 0, 0.99930656, 0.037236955, 0, -0.037236955, 0.99930656, -283.39658, 0, 0)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua9" type="MeshInstance3D" parent="Mar" unique_id=862670407]
-transform = Transform3D(1, 0, 0, 0, 1, 3.7252903e-09, 0, -3.7252903e-09, 1, 0, 0, 0)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua10" type="MeshInstance3D" parent="Mar" unique_id=539131430]
-transform = Transform3D(1, 0, 0, 0, 0.9999133, -0.013169508, 0, 0.013169508, 0.9999133, 0, 12.807043, -316.4814)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua8" type="MeshInstance3D" parent="Mar" unique_id=301414500]
-transform = Transform3D(1, 0, 0, 0, 0.99930656, 0.037236955, 0, -0.037236955, 0.99930656, -582.50183, 0, 0)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua6" type="MeshInstance3D" parent="Mar" unique_id=1901437682]
-transform = Transform3D(1, 0, 0, 0, 0.99921113, -0.03971553, 0, 0.03971553, 0.99921113, -578.3943, 8.910961, -220.20337)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua3" type="MeshInstance3D" parent="Mar" unique_id=1159002288]
-transform = Transform3D(0.99942493, 0.03390813, 0, -0.033905268, 0.99934065, -0.012992026, -0.0004405353, 0.012984557, 0.99991566, -583.3533, 26.485325, -507.77158)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
-
-[node name="Agua4" type="MeshInstance3D" parent="Mar" unique_id=1406305498]
-transform = Transform3D(0.99785644, 0.035367727, -0.055061053, -0.035653885, 0.9993553, -0.0042231902, 0.054876186, 0.0061772875, 0.9984741, -578.2822, 33.40068, -806.81287)
-material_override = SubResource("ShaderMaterial_abslf")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_mg33e")
-script = ExtResource("10_jh10v")
+altura_inicial = 0.1
 
 [node name="Hud" parent="." unique_id=1378635125 instance=ExtResource("5_txhqv")]
 
@@ -409,12 +553,18 @@ script = ExtResource("10_jh10v")
 
 [node name="Preguntas" parent="." unique_id=61489788 instance=ExtResource("7_jh10v")]
 
-[node name="CicloRonda" type="Node" parent="." unique_id=797908663 node_paths=PackedStringArray("jugador_1", "jugador_2", "camara_general")]
+[node name="CicloRonda" type="Node" parent="." unique_id=797908663 node_paths=PackedStringArray("jugador_1", "jugador_2", "camara_general", "camara_juego", "rama_izquierda", "rama_derecha", "desvio_estatua_izquierda", "desvio_estatua_derecha", "desvio_tienda_izquierda", "desvio_tienda_derecha")]
 script = ExtResource("8_jcqeh")
-aciertos_por_sucre = 4
 jugador_1 = NodePath("../Jugador1")
 jugador_2 = NodePath("../Jugador2")
 camara_general = NodePath("../Cámara y luz/Camera3D")
+camara_juego = NodePath("../Cámara y luz/Camera3D")
+rama_izquierda = NodePath("../Rama izquierda")
+rama_derecha = NodePath("../Rama derecha")
+desvio_estatua_izquierda = NodePath("../Desvio estatua izquierda")
+desvio_estatua_derecha = NodePath("../Desvio estatua derecha")
+desvio_tienda_izquierda = NodePath("../Desvio tienda izquierda")
+desvio_tienda_derecha = NodePath("../Desvio tienda derecha")
 
 [node name="FinPartida" parent="." unique_id=184668014 instance=ExtResource("9_mb57o")]
 
