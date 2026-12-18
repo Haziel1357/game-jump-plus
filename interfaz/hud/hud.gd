@@ -56,7 +56,7 @@ func _refrescar_casillas(jugador: int) -> void:
 # Muestra la cantidad real de sucres (100 por moneda).
 func _refrescar_sucres(jugador: int) -> void:
 	var total: int = EstadoJuego.valor_sucres_de(jugador)
-	_paneles[jugador].get_node("Sucres").text = "Sucres: %d" % total
+	_paneles[jugador].get_node("Sucres").text = str(total)
 
 
 ## Muestra durante un momento cuántos sucres ganó un jugador.
