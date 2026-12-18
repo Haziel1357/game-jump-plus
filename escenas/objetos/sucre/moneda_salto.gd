@@ -5,7 +5,7 @@ extends Node3D
 @export var posicion_inicial: Vector3 = Vector3.ZERO
 @export var altura_salto: float = 0.9
 @export var dispersion: float = 0.9
-@export var duracion: float = 1.1
+@export var duracion: float = 1.6
 
 const NOMBRE_ANIMACION := &"Vuelta"
 const RUTA_BASE_COLOR := "res://recursos/modelos/sucre/textures/Material.001_BaseColor.png"
@@ -34,7 +34,7 @@ func _ready() -> void:
 	var pico: Vector3 = inicio + Vector3(direccion.x * dispersion * 0.5, altura_salto, direccion.y * dispersion * 0.5)
 	var fin: Vector3 = inicio + Vector3(direccion.x * dispersion, -0.4, direccion.y * dispersion)
 
-	scale = Vector3.ONE * 0.5
+	scale = Vector3.ONE * 0.8
 	_tween = create_tween()
 	_tween.tween_property(self, "global_position", pico, duracion * 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(self, "global_position", fin, duracion * 0.65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)

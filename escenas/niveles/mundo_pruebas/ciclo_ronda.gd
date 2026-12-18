@@ -39,7 +39,7 @@ const NOMBRE_COLOR := {"verde": "verde", "azul": "morada", "naranja": "naranja",
 # Pausa breve al terminar la animación del personaje, antes de seguir con el turno.
 @export var pausa_tras_animacion: float = 0.4
 # Segundos que dura el aviso con el efecto de una concha.
-@export var duracion_aviso: float = 2.0
+@export var duracion_aviso: float = 3.0
 # Monedas decorativas que saltan desde el jugador cuando recibe sucres.
 @export var monedas_por_sucre: int = 4
 
@@ -478,9 +478,11 @@ func _aplicar_efecto(jugador: int, color: String, correcto: bool) -> void:
 				await _desplazar(jugador, -n)
 		"naranja":
 			if correcto:
-				await _avisar("%s: ¡ganas %d sucres!" % [nombre, sucres_naranja])
+				# Primero el premio y las monedas, para que se vean con la cámara todavía
+				# enfocada en este jugador; el aviso se muestra después.
 				EstadoJuego.sumar_valor_sucres(jugador, sucres_naranja)
 				_lanzar_monedas(jugador)
+				await _avisar("%s: ¡ganas %d sucres!" % [nombre, sucres_naranja])
 			elif EstadoJuego.valor_sucres[jugador] <= 0:
 				# Sin sucres que perder: el castigo pasa a ser un corazón.
 				await _avisar("%s: no tiene sucres, ¡pierde 1 corazón!" % nombre)
