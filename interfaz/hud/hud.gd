@@ -3,16 +3,11 @@ extends CanvasLayer
 # Dos placas, una por jugador (la 1 a la izquierda y la 2 a la derecha). Cada una
 # muestra el retrato del personaje elegido, el número de vidas, el nombre y las casillas.
 
-signal cambio_sucre_respondido(acepta: bool)
 signal tienda_respondida(opcion: int)
 
 @onready var _paneles: Dictionary = {1: $VidaJugador1, 2: $VidaJugador2}
 @onready var _cartel_sucre: Label = $CartelSucre
 @onready var _moneda_cartel: SubViewportContainer = $MonedaSucreCartel
-@onready var _panel_cambio_sucre: PanelContainer = $CambioSucre
-@onready var _pregunta_cambio: Label = $CambioSucre/Contenido/Pregunta
-@onready var _boton_cambiar: Button = $CambioSucre/Contenido/Botones/BotonCambiar
-@onready var _boton_no: Button = $CambioSucre/Contenido/Botones/BotonNo
 @onready var _tienda: Control = $TiendaSucre
 @onready var _saldo_tienda: Label = $TiendaSucre/Saldo
 @onready var _boton_corazon_1: Button = $TiendaSucre/BotonCorazon1
@@ -26,8 +21,6 @@ func _ready() -> void:
 	EstadoJuego.vidas_cambiadas.connect(_on_vidas_cambiadas)
 	EstadoJuego.casillas_cambiadas.connect(_on_casillas_cambiadas)
 	EstadoJuego.sucres_cambiados.connect(_on_sucres_cambiados)
-	_boton_cambiar.pressed.connect(_responder_cambio.bind(true))
-	_boton_no.pressed.connect(_responder_cambio.bind(false))
 	_boton_corazon_1.pressed.connect(_responder_tienda.bind(1))
 	_boton_corazon_2.pressed.connect(_responder_tienda.bind(2))
 	_boton_cerrar_tienda.pressed.connect(_responder_tienda.bind(0))
@@ -60,8 +53,9 @@ func _refrescar_sucres(jugador: int) -> void:
 func mostrar_cartel_sucre(jugador: int, cantidad: int, retardo: float = 0.0) -> void:
 	_cartel_sucre_id += 1
 	var id_actual: int = _cartel_sucre_id
-	var sufijo: String = "SUCRE" if cantidad == 1 else "SUCRES"
-	var texto: String = "¡%s gana %d %s!" % [EstadoJuego.nombre_de(jugador), cantidad, sufijo]
+	# El cartel muestra los sucres reales, no el número de monedas.
+	var total: int = cantidad * EstadoJuego.VALOR_SUCRE
+	var texto: String = "¡%s gana %d SUCRES!" % [EstadoJuego.nombre_de(jugador), total]
 	if retardo > 0.0:
 		await get_tree().create_timer(retardo).timeout
 	# Si llega otro premio antes, este cartel se descarta.
@@ -70,27 +64,10 @@ func mostrar_cartel_sucre(jugador: int, cantidad: int, retardo: float = 0.0) -> 
 	_cartel_sucre.text = texto
 	_cartel_sucre.visible = true
 	_moneda_cartel.visible = true
-	await get_tree().create_timer(1.6).timeout
+	await get_tree().create_timer(2.4).timeout
 	if id_actual == _cartel_sucre_id:
 		_cartel_sucre.visible = false
 		_moneda_cartel.visible = false
-
-
-## Ofrece cambiar sucres por un corazón antes de la pregunta.
-func preguntar_cambio_sucre(costo: int) -> void:
-	if costo == 1:
-		_pregunta_cambio.text = "Tienes un sucre. ¿Quieres cambiarlo por un corazón?"
-	else:
-		_pregunta_cambio.text = "¿Cambias %d sucres por un corazón?" % costo
-	_boton_cambiar.text = "Sí, cambiar"
-	_panel_cambio_sucre.visible = true
-	_boton_cambiar.grab_focus.call_deferred()
-
-
-## Cierra el diálogo y devuelve la decisión a quien espera (CicloRonda).
-func _responder_cambio(acepta: bool) -> void:
-	_panel_cambio_sucre.visible = false
-	cambio_sucre_respondido.emit(acepta)
 
 
 ## Muestra la tienda con el saldo real del jugador.

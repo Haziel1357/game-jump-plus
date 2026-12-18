@@ -1,14 +1,11 @@
 extends SubViewportContainer
 
-# Muestra la moneda sucre girando en su eje Y mientras esté visible.
-# El modelo no trae animación, así que el giro se hace aquí.
-@export var velocidad_giro: float = 1.6
+# Muestra la moneda sucre girando con la animación "Vuelta" del .blend.
+const NOMBRE_ANIMACION := &"Vuelta"
 
 # El glTF dejó como color una textura blanca (Alpha) y como emisión una negra.
 # La textura con el dorado real es BaseColor, así que se aplica aquí.
 const RUTA_BASE_COLOR := "res://recursos/modelos/sucre/textures/Material.001_BaseColor.png"
-
-@onready var _contenedor_moneda: Node3D = $SubViewport/ContenedorMoneda
 
 
 func _ready() -> void:
@@ -32,8 +29,10 @@ func _ready() -> void:
 		material.roughness = 0.4
 		malla.set_surface_override_material(0, material)
 
-
-func _process(delta: float) -> void:
-	if not visible:
+	var animador: AnimationPlayer = find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if animador == null or not animador.has_animation(NOMBRE_ANIMACION):
+		push_warning("MonedaSucre: el modelo no tiene la animación '%s'" % NOMBRE_ANIMACION)
 		return
-	_contenedor_moneda.rotation.y += velocidad_giro * delta
+	var animacion: Animation = animador.get_animation(NOMBRE_ANIMACION)
+	animacion.loop_mode = Animation.LOOP_LINEAR
+	animador.play(NOMBRE_ANIMACION)

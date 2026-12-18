@@ -5,21 +5,22 @@ extends Node
 # Gana el primer jugador que llegue al final de SU camino (EstadoJuego.meta_de).
 # También termina la partida si a un jugador se le acaban las vidas.
 
+const RUTA_MONEDA_SALTO := "res://escenas/objetos/sucre/moneda_salto.tscn"
+
 # Casillas que avanza un jugador cuando su respuesta es correcta.
 @export var casillas_por_acierto: int = 1
 # Cada cuántas respuestas correctas (acumuladas por jugador) se gana 1 sucre.
 # Para probar rápido, bájalo a 1 desde el Inspector (nodo CicloRonda).
 @export var aciertos_por_sucre: int = 10
-# Casilla visible donde se puede cambiar un sucre por un corazón: {casilla: costo}.
-# Se ofrece antes de la pregunta. Se amplía añadiendo entradas al diccionario.
-@export var costo_corazon_por_casilla: Dictionary = {5: 1}
 # Casillas visibles con tienda: se ofrece antes de la pregunta.
-@export var casillas_tienda: Array[int] = [5, 15, 25]
+@export var casillas_tienda: Array[int] = [5, 15, 25, 35]
 # Espera antes de mostrar el cartel de sucre: el banner "CORRECTO" dura 1,5 s
 # y el cartel debe aparecer después, no encima.
 @export var retardo_cartel_sucre: float = 1.5
 # Pausa breve al terminar la animación del personaje, antes de seguir con el turno.
 @export var pausa_tras_animacion: float = 0.4
+# Monedas decorativas que saltan desde el jugador cuando recibe un sucre.
+@export var monedas_por_sucre: int = 4
 
 # Los personajes se asignan en el Inspector (así sirve en cualquier nivel,
 # sin importar cómo se llamen los nodos). Deben tener el script jugador.gd.
@@ -43,6 +44,7 @@ extends Node
 var _partida_terminada: bool = false
 # Los nodos de los personajes, por número de jugador (se llena en _ready).
 var _jugadores: Dictionary = {}
+var _escena_moneda_salto: PackedScene
 
 
 func _ready() -> void:
@@ -123,13 +125,29 @@ func _al_terminar_dado(ganador: int) -> void:
 	dado.iniciar_ronda()
 
 
+# Lanza monedas decorativas desde el jugador que acaba de ganar un sucre.
+func _lanzar_monedas(jugador: int) -> void:
+	var nodo: Node3D = _jugadores.get(jugador) as Node3D
+	if nodo == null or monedas_por_sucre <= 0:
+		return
+	if _escena_moneda_salto == null:
+		_escena_moneda_salto = load(RUTA_MONEDA_SALTO) as PackedScene
+	if _escena_moneda_salto == null:
+		return
+	for i in range(monedas_por_sucre):
+		var moneda: Node3D = _escena_moneda_salto.instantiate() as Node3D
+		moneda.set("indice", i)
+		moneda.set("posicion_inicial", nodo.global_position + Vector3(0.0, 1.2, 0.0))
+		get_parent().add_child(moneda)
+
+
 # Pregunta a un jugador y aplica el resultado.
 func _preguntar(jugador: int) -> void:
 	# La cámara se cambia al jugador que está respondiendo.
 	_poner_camara(jugador)
 	var casilla_visible: int = EstadoJuego.obtener_casillas(jugador) + 1
 
-	# Tienda: 1 corazón por 50 sucres o 2 por 100. Después sigue el diálogo antiguo.
+	# Tienda: 1 corazón por 50 sucres o 2 por 100, antes de la pregunta.
 	if hud != null and casillas_tienda.has(casilla_visible):
 		hud.mostrar_tienda(EstadoJuego.valor_sucres_de(jugador))
 		var opcion: int = await hud.tienda_respondida
@@ -137,15 +155,6 @@ func _preguntar(jugador: int) -> void:
 			EstadoJuego.sumar_vida(jugador, 1)
 		elif opcion == 2 and EstadoJuego.gastar_valor_sucres(jugador, 100):
 			EstadoJuego.sumar_vida(jugador, 2)
-
-	# Antes de la pregunta, el jugador puede cambiar un sucre por un corazón.
-	if hud != null and costo_corazon_por_casilla.has(casilla_visible):
-		var costo: int = int(costo_corazon_por_casilla[casilla_visible])
-		if EstadoJuego.sucres_de(jugador) >= costo and EstadoJuego.vidas_de(jugador) < EstadoJuego.VIDAS_MAXIMAS:
-			hud.preguntar_cambio_sucre(costo)
-			var acepta: bool = await hud.cambio_sucre_respondido
-			if acepta and EstadoJuego.gastar_sucres(jugador, costo):
-				EstadoJuego.sumar_vida(jugador, 1)
 
 	preguntas.mostrar_pregunta(jugador)
 	# Mientras la pregunta está en pantalla suena su loop y baja la música de fondo.
@@ -161,6 +170,7 @@ func _preguntar(jugador: int) -> void:
 		var total_aciertos: int = EstadoJuego.sumar_acierto(jugador)
 		if aciertos_por_sucre > 0 and total_aciertos % aciertos_por_sucre == 0:
 			EstadoJuego.ganar_sucres(jugador, 1)
+			_lanzar_monedas(jugador)
 			if hud != null:
 				hud.mostrar_cartel_sucre(jugador, 1, retardo_cartel_sucre)
 		EstadoJuego.avanzar(jugador, casillas_por_acierto)

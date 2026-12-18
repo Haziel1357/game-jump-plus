@@ -270,59 +270,6 @@ offset_right = 56.0
 offset_bottom = 216.0
 grow_horizontal = 2
 
-[node name="CambioSucre" type="PanelContainer" parent="." unique_id=1939101224]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 120.0
-offset_top = 300.0
-offset_right = -120.0
-offset_bottom = -300.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("tema")
-theme_type_variation = &"PanelBurbuja"
-
-[node name="Contenido" type="VBoxContainer" parent="CambioSucre" unique_id=812600734]
-layout_mode = 2
-theme_override_constants/separation = 24
-alignment = 1
-
-[node name="Pregunta" type="Label" parent="CambioSucre/Contenido" unique_id=454117]
-custom_minimum_size = Vector2(0, 60)
-layout_mode = 2
-size_flags_horizontal = 3
-theme = ExtResource("tema")
-theme_type_variation = &"TextoOscuro"
-theme_override_font_sizes/font_size = 34
-text = "Tienes un sucre. ¿Quieres cambiarlo por un corazón?"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="Botones" type="HBoxContainer" parent="CambioSucre/Contenido" unique_id=1507617538]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 30
-alignment = 1
-
-[node name="BotonCambiar" type="Button" parent="CambioSucre/Contenido/Botones" unique_id=1050154229]
-custom_minimum_size = Vector2(280, 74)
-layout_mode = 2
-theme = ExtResource("tema")
-theme_type_variation = &"Boton3"
-text = "Sí, cambiar"
-metadata/sin_clic = true
-
-[node name="BotonNo" type="Button" parent="CambioSucre/Contenido/Botones" unique_id=1276135639]
-custom_minimum_size = Vector2(180, 74)
-layout_mode = 2
-theme = ExtResource("tema")
-theme_type_variation = &"Boton1"
-text = "No"
-metadata/sin_clic = true
-
 [node name="TiendaSucre" type="Control" parent="." unique_id=624132407]
 visible = false
 layout_mode = 3

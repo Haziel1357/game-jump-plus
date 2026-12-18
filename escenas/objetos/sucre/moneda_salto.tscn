@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/objetos/sucre/moneda_salto.gd" id="1_salto"]
+[ext_resource type="PackedScene" path="res://recursos/modelos/sucre/sucre_100.blend" id="2_sucre"]
+
+[node name="MonedaSalto" type="Node3D"]
+script = ExtResource("1_salto")
+
+[node name="sucre_100" parent="." instance=ExtResource("2_sucre")]

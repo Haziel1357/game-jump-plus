@@ -202,16 +202,6 @@ func ganar_sucres(jugador: int, cantidad: int = 1) -> void:
 	sucres_cambiados.emit(jugador, valor_sucres[jugador])
 
 
-# Quita monedas sucre al jugador indicado. Devuelve false si no tiene suficientes.
-func gastar_sucres(jugador: int, cantidad: int = 1) -> bool:
-	if sucres[jugador] < cantidad:
-		return false
-	sucres[jugador] -= cantidad
-	valor_sucres[jugador] = maxi(0, valor_sucres[jugador] - cantidad * VALOR_SUCRE)
-	sucres_cambiados.emit(jugador, valor_sucres[jugador])
-	return true
-
-
 # Quita una cantidad real de sucres (50 o 100) y recalcula las monedas enteras.
 func gastar_valor_sucres(jugador: int, cantidad: int) -> bool:
 	if valor_sucres[jugador] < cantidad:

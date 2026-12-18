@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dtpd74kd2c7lc"]
 
 [ext_resource type="Script" uid="uid://dpxpsogn20jx8" path="res://escenas/jugador/jugador.gd" id="1_5sfon"]
-[ext_resource type="Script" path="res://escenas/objetos/mapa/cargador_mapa.gd" id="11_mapa"]
 [ext_resource type="PackedScene" uid="uid://byvtnffk77sxf" path="res://jugadores/jugador_2/ROBOT!_3.glb" id="2_ly0wt"]
 [ext_resource type="PackedScene" uid="uid://chs4mt2etjvp" path="res://jugadores/jugador_1/Robot.glb" id="3_ly0wt"]
 [ext_resource type="PackedScene" uid="uid://ba0tjdqnfix6t" path="res://interfaz/hud/hud.tscn" id="5_txhqv"]
@@ -12,6 +11,7 @@
 [ext_resource type="Shader" uid="uid://bnkxq0hf37pdp" path="res://mapa/agua.gdshader" id="10_jcqeh"]
 [ext_resource type="Script" uid="uid://dr0a6tgtbvq66" path="res://escenas/objetos/agua/agua.gd" id="10_jh10v"]
 [ext_resource type="PackedScene" uid="uid://cdp3nye7apjns" path="res://interfaz/menu_pausa.tscn" id="10_kckb2"]
+[ext_resource type="Script" uid="uid://cxpj08ohxk8d6" path="res://escenas/objetos/mapa/cargador_mapa.gd" id="11_mapa"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mg33e"]
 
@@ -61,7 +61,7 @@ camino_node = NodePath("../Camino izquierda")
 [node name="Robot" parent="Jugador1" unique_id=2120732835 instance=ExtResource("3_ly0wt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.094946384, 0, 0.13211012)
 
-[node name="Patas_Back" parent="Jugador1/Robot/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2120732835, 1689241170) index="1" unique_id=1947902156]
+[node name="Patas_Back" parent="Jugador1/Robot/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2120732835, 415942300) index="1" unique_id=1972569781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0659132, 0, 0.14633083)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Jugador1" unique_id=2125524253]
@@ -206,7 +206,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.417, 9.711, 140.164)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.852, 11.074, 143.982)
 
 [node name="Casilla 38 (Meta)" type="Marker3D" parent="Camino izquierda" unique_id=940088945]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.64, 11.12, 150.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.64, 11.12, 150)
 
 [node name="Camino derecha" type="Node3D" parent="." unique_id=873392789]
 
@@ -325,7 +325,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.654, 8.904, 131.985)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.138, 11.658, 139.811)
 
 [node name="Casilla 38 (Meta)" type="Marker3D" parent="Camino derecha" unique_id=1029704411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.64, 11.12, 150.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.64, 11.12, 150)
 
 [node name="Mapa" type="Node3D" parent="." unique_id=42615888]
 script = ExtResource("11_mapa")
@@ -411,6 +411,7 @@ script = ExtResource("10_jh10v")
 
 [node name="CicloRonda" type="Node" parent="." unique_id=797908663 node_paths=PackedStringArray("jugador_1", "jugador_2", "camara_general")]
 script = ExtResource("8_jcqeh")
+aciertos_por_sucre = 4
 jugador_1 = NodePath("../Jugador1")
 jugador_2 = NodePath("../Jugador2")
 camara_general = NodePath("../Cámara y luz/Camera3D")
