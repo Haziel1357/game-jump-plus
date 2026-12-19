@@ -6,6 +6,7 @@ extends Node
 #        - turquesa: decisión (elegir camino, ir a la estatua de George o a la tienda);
 #        - verde, morada, naranja o rosada: se hace la pregunta de Correcto/Incorrecto y
 #          se aplica la recompensa (si acierta) o el castigo (si falla) de ese color.
+#          Además, fallar cualquier pregunta quita siempre 1 corazón.
 # Si un jugador se queda sin corazones tiene una segunda oportunidad (ver _segunda_oportunidad).
 # Gana el primer jugador que llegue al final de SU camino (EstadoJuego.meta_de).
 
@@ -23,7 +24,7 @@ const NOMBRE_COLOR := {"verde": "verde", "azul": "morada", "naranja": "naranja",
 @export var casillas_morada: int = 3
 # Naranja: sucres que gana (si acierta) o pierde (si falla).
 @export var sucres_naranja: int = 50
-# Rosada: corazones que gana (si acierta) o pierde (si falla).
+# Rosada: corazones que gana si acierta (si falla pierde 1, como en todas).
 @export var corazones_rosada: int = 1
 
 # --- Segunda oportunidad (cuando un jugador se queda sin corazones) ---
@@ -460,12 +461,18 @@ func _hacer_pregunta(jugador: int) -> bool:
 	var es_correcto: bool = await preguntas.resultado_marcado
 	Sonidos.pregunta_terminar()
 	Sonidos.sfx("correcto" if es_correcto else "incorrecto")
+	# Cuenta para el resumen final (incluye las preguntas de la segunda oportunidad).
+	EstadoJuego.registrar_respuesta(jugador, es_correcto)
 	return es_correcto
 
 
 # Aplica la recompensa o el castigo del color de la concha.
 func _aplicar_efecto(jugador: int, color: String, correcto: bool) -> void:
 	var nombre: String = "Concha %s" % NOMBRE_COLOR[color]
+	# Regla general: fallar cualquier pregunta quita 1 corazón, sea cual sea el color.
+	# Después se aplica, además, el castigo propio del color (casillas o sucres).
+	if not correcto:
+		EstadoJuego.restar_vida(jugador)
 	match color:
 		"verde", "azul":
 			var n: int = casillas_verde if color == "verde" else casillas_morada
@@ -474,7 +481,7 @@ func _aplicar_efecto(jugador: int, color: String, correcto: bool) -> void:
 				await _avisar("%s: ¡avanzas %s más!" % [nombre, texto_casillas])
 				await _desplazar(jugador, n)
 			else:
-				await _avisar("%s: retrocedes %s" % [nombre, texto_casillas])
+				await _avisar("%s: pierdes 1 corazón y retrocedes %s" % [nombre, texto_casillas])
 				await _desplazar(jugador, -n)
 		"naranja":
 			if correcto:
@@ -484,12 +491,11 @@ func _aplicar_efecto(jugador: int, color: String, correcto: bool) -> void:
 				_lanzar_monedas(jugador)
 				await _avisar("%s: ¡ganas %d sucres!" % [nombre, sucres_naranja])
 			elif EstadoJuego.valor_sucres[jugador] <= 0:
-				# Sin sucres que perder: el castigo pasa a ser un corazón.
-				await _avisar("%s: no tiene sucres, ¡pierde 1 corazón!" % nombre)
-				EstadoJuego.restar_vida(jugador)
+				# Sin sucres que perder: solo el corazón de la regla general.
+				await _avisar("%s: pierdes 1 corazón" % nombre)
 			else:
 				var perdidos: int = EstadoJuego.restar_valor_sucres(jugador, sucres_naranja)
-				await _avisar("%s: pierdes %d sucres" % [nombre, perdidos])
+				await _avisar("%s: pierdes 1 corazón y %d sucres" % [nombre, perdidos])
 		"rosa":
 			var n_c: int = corazones_rosada
 			var texto_corazones: String = "1 corazón" if n_c == 1 else "%d corazones" % n_c
@@ -497,9 +503,8 @@ func _aplicar_efecto(jugador: int, color: String, correcto: bool) -> void:
 				await _avisar("%s: ¡ganas %s!" % [nombre, texto_corazones])
 				EstadoJuego.sumar_vida(jugador, n_c)
 			else:
-				await _avisar("%s: pierdes %s" % [nombre, texto_corazones])
-				for i in range(n_c):
-					EstadoJuego.restar_vida(jugador)
+				# Aquí el castigo del color es el mismo corazón de la regla general.
+				await _avisar("%s: pierdes 1 corazón" % nombre)
 
 
 # Muestra un aviso en el HUD y espera a que termine (si el nivel no tiene HUD, no hace nada).

@@ -55,16 +55,15 @@ func _rellenar(panel: Panel, titulo: Label, resumen: Label, jugador: int, gano: 
 	# Se muestran hasta 5 corazones para que el texto quepa, y el número real.
 	var corazones: String = "♥".repeat(mini(vidas, 5))
 	var perdidos: String = "♡".repeat(mini(vidas_perdidas, 5))
-	# Cada acierto suma una casilla, así que las casillas son los aciertos.
-	resumen.text = "%s\nAciertos: %d de %d\nVidas: %s (%d)\nPerdidas: %s (%d)\nSucres: %d" % [
+	resumen.text = "%s\nRespuestas correctas: %d\nRespuestas incorrectas: %d\nVidas: %s (%d)\nPerdidas: %s (%d)\nSucres: %d" % [
 		EstadoJuego.nombre_de(jugador),
-		EstadoJuego.obtener_casillas(jugador),
-		EstadoJuego.meta_de(jugador),
+		EstadoJuego.aciertos_de(jugador),
+		EstadoJuego.fallos_de(jugador),
 		corazones,
 		vidas,
 		perdidos,
 		vidas_perdidas,
-		EstadoJuego.sucres_de(jugador),
+		EstadoJuego.valor_sucres_de(jugador),
 	]
 
 

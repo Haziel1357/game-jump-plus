@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://crrj8kuki15kf"]
-
-[ext_resource type="PackedScene" uid="uid://qi3t5sjtsocq" path="res://mapa/Mapa Isla Base.blend" id="1_hyrgi"]
-
-[node name="Mapa Isla Base" unique_id=573246268 instance=ExtResource("1_hyrgi")]

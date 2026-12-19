@@ -32,8 +32,9 @@ var sucres: Dictionary[int, int] = {1: 0, 2: 0}
 # Cantidad real de sucres: cada moneda vale VALOR_SUCRE (100).
 var valor_sucres: Dictionary[int, int] = {1: 0, 2: 0}
 
-# Respuestas correctas acumuladas por cada jugador (sirven para ganar sucres).
+# Preguntas contestadas bien y mal por cada jugador (salen en la pantalla final).
 var aciertos: Dictionary[int, int] = {1: 0, 2: 0}
+var fallos: Dictionary[int, int] = {1: 0, 2: 0}
 
 # Vidas que ha perdido cada jugador en la partida (para el agua y el resumen).
 var vidas_perdidas: Dictionary[int, int] = {1: 0, 2: 0}
@@ -244,16 +245,27 @@ func valor_sucres_de(jugador: int) -> int:
 	return valor_sucres[jugador]
 
 
-# Suma una respuesta correcta al jugador y devuelve su total acumulado.
-func sumar_acierto(jugador: int) -> int:
-	aciertos[jugador] += 1
+# Anota una pregunta contestada (bien o mal) por el jugador.
+func registrar_respuesta(jugador: int, correcta: bool) -> void:
+	if correcta:
+		aciertos[jugador] += 1
+	else:
+		fallos[jugador] += 1
+
+
+func aciertos_de(jugador: int) -> int:
 	return aciertos[jugador]
 
 
-# Deja a todos los jugadores sin aciertos contados.
+func fallos_de(jugador: int) -> int:
+	return fallos[jugador]
+
+
+# Deja a todos los jugadores sin respuestas contadas.
 func reiniciar_aciertos() -> void:
 	for jugador in aciertos:
 		aciertos[jugador] = 0
+		fallos[jugador] = 0
 
 
 # Deja a todos los jugadores sin sucres.
